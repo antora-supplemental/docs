@@ -51,7 +51,7 @@ DevCentr Themed SVG / bake pipeline remains **live but unmaintained**.
 
 * Extension: `asciidoctor-kroki` with `kroki-fetch-diagram: true`.
 * Formats: Mermaid + PlantUML (and other Kroki types) become SVG during `antora`.
-* Theme: raw Kroki `<img>` is fixed-color. For dark-mode toggle without dual forks, post-process with `@dev-centr/mermaid-svg-css-vars` / `plantuml-svg-css-vars` into link:https://github.com/dev-centr/themed-svg[Themed SVG] and serve `[.themed-svg]`.
+* Theme: raw Kroki `<img>` is fixed-color. For dark-mode toggle without dual forks, post-process with `@devcentr/mermaid-svg-css-vars` / `plantuml-svg-css-vars` into link:https://github.com/dev-centr/themed-svg[Themed SVG] and serve `[.themed-svg]`.
 * Dark-text WARN / borrow-from-light: see the DevCentr how-to (linked below).
 
 .When to use
