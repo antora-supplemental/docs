@@ -72,7 +72,7 @@ client_secret = base64url( HMAC-SHA256( clientKey[v1], client_id ) )
 
 === Self-service registration
 
-A page, `/register`, signs the organization owner in with the app, then verifies ownership live: `GET /user/memberships/orgs/{org}` must return `role: admin` and `state: active`, and the app must be installed on that organization.
+A page, `/register`, signs the organization owner in with the app, then verifies ownership live: `GET /user/memberships/orgs/<org>` must return `role: admin` and `state: active`, and the app must be installed on that organization.
 The owner enters the callback URL.
 The page shows the client id and client secret once and stores nothing.
 Losing them means registering again, which issues a new pair.
