@@ -14,6 +14,7 @@
 * xref:how-to/private-docs-login.adoc[Private docs login]
 * xref:how-to/ci-reader-app.adoc[Antora CI Reader app]
 * xref:notify-docs-hub-link-changes.adoc[Hub link-cache invalidation]
+* xref:automatic-hub-redeploys.adoc[Automatic hub redeploys]
 * xref:antora-github-actions.adoc[Antora on GitHub]
 * xref:org-github-config.adoc[Org GitHub config]
 * xref:diagram-engines.adoc[Diagram engines]

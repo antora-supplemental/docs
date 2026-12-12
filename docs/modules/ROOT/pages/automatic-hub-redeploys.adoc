@@ -1,0 +1,191 @@
+= Automatic hub redeploys on extension releases
+:page-aliases: docs::automatic-hub-redeploys.adoc
+:navtitle: Automatic hub redeploys
+:description: How a facto-stack or Valentus release signals every consumer docs hub to rebuild, re-resolve its rolling pin, and redeploy.
+:page-audience: Hub maintainers, extension maintainers, and third-party hub owners
+:page-usage-context: Multi-repo Antora hubs that pin rolling facto-stack and Valentus lines
+
+Hubs pin *rolling* lines: `@antora-supplemental/facto-stack#v0.5` in `package.json`, and the Valentus bundle at `releases/download/v4/ui-bundle.zip`.
+When one of those lines moves, every hub that follows it should rebuild and redeploy without anyone pushing to the hub.
+This page describes how that signal works, what each side must have, and how a hub outside the antora-supplemental orgs opts in.
+
+Related: xref:antora-deployment.adoc#auto-rebuild-when-content-sources-or-extensions-update[Auto-rebuild when content sources or extensions update], xref:notify-docs-hub-link-changes.adoc[Hub link-cache invalidation], xref:site-rebuild.adoc[Site rebuild architecture].
+
+== Overview
+
+The flow has three parts. All three are needed.
+
+. *The producer signals.* After a release is complete (GitHub Release, bundle assets, and rolling tags such as `v0.5` or `v4` all in place), the producer's release workflow calls a reusable dispatch workflow.
+. *The reusable workflow pokes every hub.* It sends a `repository_dispatch` event of type `extension-updated` to each hub in one central list.
+. *The hub rebuilds and follows the rolling tag.* The hub's deploy workflow listens for `extension-updated`, re-resolves the rolling facto-stack pin in its lockfile, builds, deploys, and commits the refreshed lockfile back to `main`.
+
+[source]
+----
+facto-stack / valentus-theme release.yml
+        |
+        |  notify-hubs (needs: release)
+        v
+antora-supplemental/.github  docs-hub-extension-dispatch.yml
+        |
+        |  repository_dispatch  event_type=extension-updated
+        v
+each hub deploy workflow: refresh lock -> install -> build -> deploy -> commit lock
+----
+
+== Producer side: the `notify-hubs` job
+
+`facto-stack` (`release.yml` and `update-rolling-lines.yml`) and `valentus-theme` (`release.yml`) end with a job that runs only after the release job succeeds:
+
+[source,yaml]
+----
+notify-hubs:
+  needs: release
+  uses: antora-supplemental/.github/.github/workflows/docs-hub-extension-dispatch.yml@main
+  with:
+    release: ${{ github.ref_name }}
+  secrets:
+    DOCS_DISPATCH_TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
+----
+
+The job sits *inside* the release workflow on purpose.
+A GitHub Release or tag created with the workflow's own `GITHUB_TOKEN` does not start other workflows that listen for `release` or for tag pushes, so a separate "on release" workflow would never run.
+A notify on push to `main` is also too early: it fires before the tag, the bundle, and the rolling alias exist, so the hub would rebuild the old line.
+
+Pack members such as site-nav-tree, the antora-ui-chassis packages, and page-context are pinned to exact versions inside facto-stack.
+Their releases reach hubs through a facto-stack pin bump and a new facto-stack release, which then signals the hubs.
+A dispatch straight from a pack member would only rebuild the unchanged pack.
+
+== The reusable dispatch workflow
+
+`antora-supplemental/.github/.github/workflows/docs-hub-extension-dispatch.yml` is a reusable workflow (`workflow_call`).
+It keeps the list of consumer hubs in one place: the default of its `hubs` input.
+Add a hub there when it moves onto the facto-stack v0.5 / Valentus v4 lines, and remove it when it leaves them.
+Producers do not keep their own copies of the list.
+
+Inputs:
+
+[cols="1,3"]
+|===
+|Input |Meaning
+
+|`hubs`
+|Space-separated `owner/repo` list of hubs. Defaults to the current consumer list.
+
+|`event_type`
+|The `repository_dispatch` type. Defaults to `extension-updated`.
+
+|`ref`
+|The *hub* branch to check out, sent as `client_payload.ref`. Defaults to `main`. It is not the producer's ref.
+
+|`release`
+|The release or tag that caused the dispatch. Used for logging only.
+|===
+
+For each hub it calls `gh api repos/<hub>/dispatches` with `event_type`, and a `client_payload` carrying `source`, `ref`, `sha`, and `release`.
+The job summary lists each hub as dispatched or failed, and the job fails if any hub failed.
+
+If `DOCS_DISPATCH_TOKEN` is not set, the job writes a warning and a "Hubs NOT notified" summary, then exits 0 so forks stay green.
+A green run therefore does not prove that any hub was notified; read the summary.
+
+Current default hub list: `antora-supplemental/docs`, `dev-centr/docs`, `dev-centr/team-docs`, `dlang-supplemental/docs`, `Desktop-Tooling/docs`, `connectome-fs/docs`, `HCI-Nerdz/docs`, `freecli/docs`, `userdata-cloud/docs`, `userdata-cloud/team-docs`, `FoodTruckNerdz/docs`.
+
+== Hub side: listener, lock refresh, commit-back
+
+=== Listener
+
+The hub deploy workflow listens for the dispatch types and deploys on them:
+
+[source,yaml]
+----
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [docs-source-updated, extension-updated, link-cache-invalidate]
+----
+
+The deploy job must run for `repository_dispatch` as well as for pushes to `main`:
+
+[source,yaml]
+----
+deploy:
+  if: >
+    github.event_name != 'pull_request' &&
+    (github.ref == 'refs/heads/main' || github.event_name == 'repository_dispatch')
+----
+
+* `docs-source-updated`: a content source pushed docs.
+* `extension-updated`: an extension, theme, or compose pack released. This is the type the release signal sends.
+* `link-cache-invalidate`: a rebuild with surgical link-validator rechecks.
+
+Hubs may keep extra types of their own (some hubs also accept `docs-rebuild`).
+
+=== Why a rebuild alone is not enough
+
+Hub CI runs `pnpm install --frozen-lockfile`, and `pnpm-lock.yaml` stores the *resolved commit* behind `#v0.5` (a `codeload.github.com/.../tar.gz/<sha>` URL).
+A plain rebuild after the rolling tag moves would install the old commit and redeploy the old version.
+So on `extension-updated` the build job re-resolves the rolling pin before the frozen install:
+
+[source,yaml]
+----
+- name: Refresh rolling extension pins
+  if: github.event_name == 'repository_dispatch' && github.event.action == 'extension-updated'
+  run: pnpm update @antora-supplemental/facto-stack --lockfile-only
+
+- name: Install dependencies
+  run: pnpm install --frozen-lockfile
+----
+
+The Valentus bundle is downloaded by URL at build time (`releases/download/v4/ui-bundle.zip`), so it needs no lock refresh; the rebuild picks up the moved `v4` release.
+
+=== Commit the refreshed lockfile back
+
+After a green build, the same job commits the refreshed lockfile to `main`:
+
+[source,yaml]
+----
+- name: Commit refreshed lockfile
+  if: github.event_name == 'repository_dispatch' && github.event.action == 'extension-updated'
+  run: |
+    if git diff --quiet -- pnpm-lock.yaml; then
+      echo "pnpm-lock.yaml unchanged"
+      exit 0
+    fi
+    git config user.name "github-actions[bot]"
+    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+    git add pnpm-lock.yaml
+    git commit -m "chore: refresh rolling facto-stack pin (extension-updated)"
+    git pull --rebase origin main && git push origin HEAD:main || echo "::warning::lockfile commit not pushed"
+----
+
+Without the commit-back, the next ordinary push to the hub would build from the stale lockfile and quietly downgrade the site.
+The build job needs `permissions: contents: write` for that push (keep the workflow's `pages` and `id-token` permissions as they are).
+A push made with `GITHUB_TOKEN` does not start another workflow run, so the commit does not loop.
+
+Exact pins are not rolling: an npm version such as `"0.2.3"`, or a full tag such as `#v0.6.6`, stays where it is and is bumped by a normal dependency update.
+
+== Required token: `DOCS_DISPATCH_TOKEN`
+
+Sending `repository_dispatch` needs write access to the target repository's contents (the `repository_dispatch` permission), on every hub in the list.
+The hubs span several organizations, and two of them are private, so the token must reach all of those organizations and see the private hubs.
+
+* A *fine-grained personal access token* has one resource owner, so it cannot cover hubs in several organizations.
+* A *classic personal access token* with the `repo` scope works across organizations the account can reach. It belongs to a person and expires.
+* A *GitHub App* installed on each organization, with Contents read and write on the hub repositories, mints short-lived tokens and is not tied to a person's expiring token. The reusable workflow would need to mint one token per organization installation.
+
+Store the token as an organization secret named `DOCS_DISPATCH_TOKEN` on `antora-supplemental`, with access limited to the producer repositories `facto-stack` and `valentus-theme`.
+Until it exists, releases do not notify any hub.
+
+== Opt in a third-party hub
+
+A hub in another organization, or one maintained by someone else, can join the same signal:
+
+. Pin the rolling lines: `@antora-supplemental/facto-stack#v0.5` and the Valentus `v4` bundle URL.
+. In the hub's deploy workflow, add `repository_dispatch` with at least `extension-updated`, and let the deploy job run on `repository_dispatch` (see xref:#_hub_side_listener_lock_refresh_commit_back[Hub side: listener, lock refresh, commit-back]).
+. Add the lock refresh step before the frozen install, and the commit-back step after the build, with `contents: write` on the build job.
+. Ask the antora-supplemental maintainers to add the hub's `owner/repo` to the `hubs` default in `docs-hub-extension-dispatch.yml`. The hub cannot add itself, because the list lives in the antora-supplemental org.
+. Make sure the dispatch token can reach the hub. A hub in an organization the token does not cover needs the token's owner to grant access, for example by installing the dispatch GitHub App on that organization with access to the hub repository.
+. Test once: `gh api repos/<owner>/<repo>/dispatches -f event_type=extension-updated -f "client_payload[ref]=main"`, then check that the run's refresh and commit steps succeeded and that the lockfile points at the current rolling commit.
+
+To leave, ask for the hub to be removed from the list, or remove the listener.
