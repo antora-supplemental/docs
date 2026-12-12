@@ -1,10 +1,11 @@
-= Sign in to private docs with your GitHub organization
-:description: Two ways to put a private Antora docs site behind a GitHub organization sign-in: install the shared Private Docs Login app, or host your own sign-in service with an app created from a manifest.
-:page-audience: Org owners and docs maintainers who publish private Antora docs
-:page-usage-context: Choosing and setting up a GitHub organization sign-in for a private docs hub
+= Sign in to private static sites with your GitHub organization
+:description: Put any private static site, such as an Antora docs hub behind Cloudflare Access, behind a GitHub organization sign-in: install the shared Private Site Login app and register your site, or host your own sign-in service with an app created from a manifest.
+:page-audience: Org owners and maintainers who publish private static sites, including private Antora docs
+:page-usage-context: Choosing and setting up a GitHub organization sign-in for a private static site
 :page-orig-author: Grok 4.7 on behalf of Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
 :page-last-edited: 2026-12-12
+:register-url: https://login.devcentr.org/register
 :setup-url: https://docs.antora-supplemental.org/_/login-app/setup.html
 :manifest-url: https://docs.antora-supplemental.org/_/login-app/login-app-manifest.json
 :logo-url: https://docs.antora-supplemental.org/_/login-app/antora-docs-login-logo-512.png
@@ -21,26 +22,28 @@ Last updated:: {page-last-edited}
 ****
 endif::[]
 
-Your private Antora docs can admit only the members of your GitHub organization.
+Any private static site can admit only the members of your GitHub organization: a team handbook, an internal guide, or a private Antora docs hub.
 Readers sign in with GitHub, and the sign-in service checks their membership live, so nobody keeps a user list.
 
 Pick a path:
 
-* *Install the shared app.* Install {app-url}[Private Docs Login^] on your organization, then point your docs site at the shared sign-in service. You create no app and hold no GitHub secret.
-* *Host your own.* Use the {setup-url}[setup page^] to create a GitHub App that belongs to your organization, and run the sign-in service yourself. Nothing depends on anyone else's service.
+* *Shared (default).* Install the {app-url}[Private Site Login app^] on your organization, register your site at {register-url}[{register-url}^], and point your site at the shared sign-in service. You create no GitHub App, hold no GitHub secret, and nobody has to do anything for you.
+* *Host your own.* Use the {setup-url}[setup page^] to create a GitHub App that belongs to your organization, and run the sign-in service yourself.
 
-image::antora-docs-login-flow.svg[Flow of a private docs sign-in: the site sends the reader to the sign-in service, the service asks GitHub for the reader's organizations, and returns a signed pass that the site verifies,width=100%]
+NOTE: The published app is being renamed from Private Docs Login to Private Site Login. Until the rename lands, GitHub shows the old name. The app, its slug and its install link stay the same.
+
+image::antora-docs-login-flow.svg[Flow of a private site sign-in: the site sends the reader to the sign-in service, the service asks GitHub for the reader's organizations, and returns a signed pass that the site verifies,width=100%]
 
 == How the sign-in works
 
 The sign-in service speaks OpenID Connect.
-Your docs site (most often Cloudflare Access in front of a static site) sends the reader to the service.
+Your site, most often Cloudflare Access in front of static files, sends the reader to the service.
 The service sends the reader to GitHub, then asks GitHub which organizations that reader belongs to where the app is installed.
-It returns a signed pass, an ID token whose `groups` claim lists values such as `github:github.com:your-org`.
+It returns a signed pass, an ID token whose `groups` claim names your organization, such as `github:github.com:your-org`.
 Your site checks the signature against the service's public keys (the `/jwks` address) and admits the reader only when the pass names your organization.
 
-The service stores no user list and no organization list.
-It keeps only the short-lived state of sign-ins in progress (minutes), and GitHub answers the membership question on every sign-in.
+The service stores nothing about your organization, your site or your readers.
+Your site's credentials describe themselves (see <<what-stored>>), the state of a sign-in in progress travels sealed inside the sign-in request, and GitHub answers the membership question on every sign-in.
 
 == Which path to choose
 
@@ -49,67 +52,71 @@ It keeps only the short-lived state of sign-ins in progress (minutes), and GitHu
 | | Shared app | Host your own
 
 | What you create
-| Nothing on GitHub. You install a published app.
+| Nothing on GitHub. You install a published app and register your site.
 | A GitHub App owned by your organization, from a manifest, plus a sign-in service.
 
 | What you hold
-| A client id and secret that identify *your docs site* to the shared service.
-| The GitHub App's client secret and a service signing key.
+| A client id and secret that identify *your site* to the shared service.
+| The GitHub App's client secret, a signing key and your service's client key.
 
-| What the operator of the shared service holds
-| The app's client secret and the signing key, never yours.
-| Nothing of yours.
+| What the shared service holds about you
+| Nothing.
+| Nothing.
 
 | If the service is down
 | Your readers cannot sign in until it returns.
 | You control uptime.
 
 | Who appears in your apps list
-| Private Docs Login, the same app in every organization that installs it.
-| "<Org> Antora Docs Login", one per organization, with the same description and logo.
+| Private Site Login, the same app in every organization that installs it.
+| "<Org> Private Site Login", one per organization, with the same description and logo.
 |===
 
-== Why the client secret cannot be shared
+== Why the GitHub client secret cannot be shared
 
 A GitHub App's client secret is what lets the sign-in service redeem a sign-in code at GitHub as that app.
 Whoever holds it can complete sign-ins for every organization that installed the app.
-You cannot hand it to each organization that uses a shared app, because each copy would be able to impersonate the app for all the others.
-So the shared path keeps the GitHub secret with the service, and each docs site gets a different, site-scoped credential for the service itself.
+Handing it to each organization would let every copy impersonate the app for all the others.
+So the shared path keeps the GitHub secret inside the service, and each site gets a different, site-scoped credential for the service itself from the register page.
 The app's private key is never needed for sign-in, so nobody holds it.
 
-If an organization wants a secret that only it holds, it needs its own GitHub App and its own service.
-That is the self-host path, and the manifest exists to make creating that app a two-click job.
+If an organization wants every secret to be its own, it needs its own GitHub App and its own service.
+That is the self-host path, and the manifest makes creating that app a two-click job.
 
 [#shared]
-== Path 1: install the shared app
+== Path 1: install the shared app and register your site
 
-. Open {app-url}[Private Docs Login^] and choose *Install* while signed in as an owner of your organization. The app asks for two read permissions: organization members, and the reader's email addresses. It has no webhook and no repository permissions.
-. Choose your organization. After the install GitHub opens the sign-in service's setup page, which explains what the install allows.
-. Register your docs site with the service. The service needs, for each site, a client id, a client secret and the exact redirect URL of your site's sign-in callback. For Cloudflare Access the redirect URL is `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`.
+. Open {app-url}[the Private Site Login app^] and choose *Install* while signed in as an owner of your organization. The app asks for two read permissions: organization members, and the reader's email addresses. It has no webhook and no repository permissions.
+. Open {register-url}[the register page^]. Choose *Members of an organization* and type your organization's login, or choose *Only me* for a personal site. Enter your site's sign-in callback URL. For Cloudflare Access that is `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`.
+. Sign in with GitHub. The service checks, live, that you are an owner of that organization (or that you are the account for a personal site) and that the app is installed there.
+. Copy the client id and client secret from the result page. The secret is shown once. The service does not keep it, so if you lose it, register again and replace both values.
 . Add the service to your site as an OpenID Connect login (see <<access>>).
 
-NOTE: Step 3 is a manual step today: the operator of the shared service adds your site to the service's configuration and gives you the secret. A self-service registration page is proposed in xref:proposals/shared-docs-login-broker.adoc[Shared docs login broker], so that step needs nobody's attention and the service still stores nothing about your organization.
+A site registered for an organization only receives passes for that organization's members.
+A personal site only receives a pass for you.
 
 [#access]
 === Add the service to Cloudflare Access
 
-In Cloudflare Zero Trust, add a *Generic OIDC* login method with these values:
+In Cloudflare Zero Trust, add a *Generic OIDC* login method with these values (the register page shows them too):
 
-* Auth URL `<service>/authorize`
-* Token URL `<service>/token`
-* Certificate URL `<service>/jwks`
-* Client id and secret from step 3
+* Auth URL `https://login.devcentr.org/authorize`
+* Token URL `https://login.devcentr.org/token`
+* Certificate URL `https://login.devcentr.org/jwks`
+* Client id and secret from the register page
 * Claims: `email` and `groups`
 
 Then edit the Access application so it allows only that login method, and use an *OIDC claim* rule: claim `groups` equal to `github:github.com:<your-org>`.
 Cloudflare's labels change from time to time, so check its current OpenID Connect documentation for the exact field names.
 The reader's verified primary email is in the pass too, so an *Emails* rule works alongside the organization rule.
 
+Another OpenID Connect client works the same way: give it the discovery URL `https://login.devcentr.org/.well-known/openid-configuration`, the client id and secret, and require the `groups` value.
+
 [#self-host]
 == Path 2: host your own with the manifest
 
-You need an issuer, which is the Private Docs Login service from https://github.com/dev-centr/private-docs-login[dev-centr/private-docs-login^], running at an https address you control (the repository has a Cloudflare Worker deploy and a Node host).
-The service's own how-to covers hosting.
+You need an issuer, which is the sign-in service from https://github.com/dev-centr/private-docs-login[dev-centr/private-docs-login^], running at an https address you control (the repository has a Cloudflare Worker deploy and a Node host).
+The service's own how-to covers hosting, including the client key that powers your own register page.
 This section covers the GitHub App.
 
 . Open the {setup-url}[setup page^] while signed in to GitHub as an owner of your organization.
@@ -120,13 +127,13 @@ This section covers the GitHub App.
 . Open the app's install page and install it on your organization. The app asks for no repository permissions, so the repository choice grants no repository access. Only your organization can install it, because the app is private.
 . Upload the logo (see <<logo>>).
 . In the service's configuration, set the `github` block's `owner` to your organization and `slug` to the slug the command printed, and deploy.
-. Register your own docs site as a client of the service and add the service to Cloudflare Access as in <<access>>.
+. Register your site on your own service's `/register` page and add the service to your site as in <<access>>, with your own service's URLs.
 
 === What the manifest sets
 
-* *Name:* `<Org> Antora Docs Login` (GitHub names are unique across all of GitHub and limited to 34 characters, so the setup page shortens the label on request).
+* *Name:* `<Org> Private Site Login` (GitHub names are unique across all of GitHub and limited to 34 characters, so the setup page lets you shorten the label).
 * *Homepage:* this page, so anyone who audits the app can find out what it is.
-* *Callback URL:* `<service>/github/callback`. This is the only callback; your docs site's URL is never entered in the app.
+* *Callback URL:* `<service>/github/callback`. This is the only callback; your site's URL is never entered in the app.
 * *Setup URL:* `<service>/github/setup`, which the service serves after an install. `request_oauth_on_install` is false, so GitHub uses the setup URL.
 * *Permissions:* organization members: read, and email addresses: read. Nothing else.
 * *Webhook and events:* none.
@@ -141,14 +148,14 @@ The service uses the reader's token once per sign-in and discards it, so the Git
 A manifest cannot set an app logo.
 Download {logo-url}[the 512 by 512 logo^] (GitHub needs at least 200 by 200), open the app's settings under *Display information*, and upload it.
 The setup page links the same file.
-It is the Antora Supplemental mark, so every organization's copy shows the same icon.
+Every organization's copy then shows the same icon.
 
 === Naming and branding across organizations
 
 GitHub app names cannot repeat, so a manifest cannot give every organization the identical name.
 The convention that keeps copies recognizable is:
 
-* the name `<Org> Antora Docs Login`;
+* the name `<Org> Private Site Login`;
 * the same description and homepage, which the manifest sets;
 * the same logo, which you upload once;
 * the same two read permissions.
@@ -156,35 +163,36 @@ The convention that keeps copies recognizable is:
 An auditor scanning an organization's installed apps then sees the same icon, the same words and a homepage that explains the app.
 The only way to show one identical app everywhere is the shared path, where every organization installs the same published app.
 
+[#what-stored]
 == What each path keeps about your organization
 
 [cols="2,3,3",options="header"]
 |===
 | | Shared app | Host your own
 
-| Organization or member list
-| None. GitHub is asked at each sign-in.
+| Organization, member or site list
+| None. GitHub is asked at each sign-in, and site credentials describe themselves.
 | None.
 
 | Sign-in state
-| Minutes of pending sign-ins on the service.
-| Minutes of pending sign-ins on your service.
+| Sealed inside the sign-in request. The only stored rows are ids of redeemed sign-in codes, kept five minutes so a code cannot be used twice.
+| The same, on your service.
 
-| Per-site registration
-| One client id, secret and redirect URL for your site on the service today. See the proposal for removing it.
-| Your own client block, in your own config.
+| Your site's credentials
+| The client id carries the redirect URLs and the organization. The client secret is an HMAC of the client id under a service key. The service recomputes it at each token request.
+| The same, under your own service key.
 
 | GitHub client secret
-| On the service only.
+| In the service's secrets only.
 | In your service's secrets only.
 |===
 
 == Migrate from the OAuth sign-in
 
 An older setup uses the *GitHub* login method that Cloudflare Access provides, which is backed by a GitHub OAuth app, with an Access rule that allows a GitHub organization.
-To move to a GitHub App sign-in without locking anyone out:
+To move to the GitHub App sign-in without locking anyone out:
 
-. Pick the path and complete its steps up to adding the OpenID Connect login method. Leave the old GitHub login method in place.
+. Install the app and register your site (Path 1), or complete Path 2. Leave the old GitHub login method in place.
 . In Zero Trust, add the new login method. Keep the old one enabled for now.
 . Create a second Access application, or a temporary policy, for a test hostname or a single test email. Sign in through the new method in a private browser window and confirm the pass names your organization.
 . Change the real application's rule to the `groups` OIDC-claim rule and its allowed login methods to the new one only. Keep a one-time PIN login for the owner as a recovery path if you use one.
@@ -193,8 +201,9 @@ To move to a GitHub App sign-in without locking anyone out:
 
 == Reference
 
-* {setup-url}[Setup page^]
+* {register-url}[Register a site^]
+* {setup-url}[Setup page for the self-host app^]
 * {manifest-url}[Manifest^]
 * xref:how-to/private-docs-login.adoc[Private docs login]: the service and its own how-to
-* xref:proposals/shared-docs-login-broker.adoc[Shared docs login broker]: proposal to remove per-site registration
+* xref:proposals/shared-docs-login-broker.adoc[Shared site login broker]: the design behind self-describing credentials and sealed state
 * https://docs.github.com/en/apps/sharing-github-apps/registering-a-github-app-from-a-manifest[GitHub: registering a GitHub App from a manifest^]

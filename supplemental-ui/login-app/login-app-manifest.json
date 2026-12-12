@@ -1,7 +1,7 @@
 {
-  "name": "{{label}} Antora Docs Login",
+  "name": "{{label}} Private Site Login",
   "url": "https://docs.antora-supplemental.org/home/how-to/antora-docs-login-app/",
-  "description": "Lets members of this organization sign in to its private Antora documentation. Reads organization membership and the verified primary email only. Part of the Antora Supplemental family of apps.",
+  "description": "Lets members of this organization sign in to its private static sites, such as documentation behind Cloudflare Access. Reads organization membership and the verified primary email only.",
   "redirect_url": "{{redirect_url}}",
   "callback_urls": ["{{issuer}}/github/callback"],
   "setup_url": "{{issuer}}/github/setup",

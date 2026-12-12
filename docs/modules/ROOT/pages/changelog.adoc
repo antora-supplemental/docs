@@ -3,6 +3,12 @@
 
 == 2026-12-12
 
+=== Private Site Login and self-service registration
+
+* *Any static site.* xref:how-to/antora-docs-login-app.adoc[Private site sign-in with GitHub] now covers any private static site (an Antora docs hub is one example). The default path is to install the shared app and register the site at https://login.devcentr.org/register[login.devcentr.org/register^], which checks the registrant live with GitHub, shows a self-describing client id and secret once, and stores nothing. The page explains what the service keeps (only redeemed sign-in code ids, five minutes each).
+* *Manifest naming.* The self-host manifest and setup page now name the app `<Org> Private Site Login` (name label up to 15 characters) with a description for any private static site. The shared app is being renamed from Private Docs Login to Private Site Login.
+* *Broker design implemented.* xref:proposals/shared-docs-login-broker.adoc[Shared site login broker] is marked implemented, with an as-built section on credentials, registration, sealed state and what was not built.
+
 === Automatic hub redeploys on extension releases
 
 * *New page.* xref:automatic-hub-redeploys.adoc[Automatic hub redeploys on extension releases] explains how a facto-stack or Valentus release signals every consumer hub to rebuild and redeploy: the producer `notify-hubs` job, the reusable `docs-hub-extension-dispatch.yml` in `antora-supplemental/.github`, the hub listener types, the lock refresh on `extension-updated` and the lockfile commit-back, the required `DOCS_DISPATCH_TOKEN`, and how a third-party hub opts in.

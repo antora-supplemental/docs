@@ -1,5 +1,5 @@
-= Shared docs login broker
-:description: Proposal to let any GitHub organization use one shared private-docs sign-in service without anyone registering their site by hand, and without the service storing per-organization data.
+= Shared site login broker
+:description: Design, now implemented, that lets any GitHub organization use one shared sign-in service for private static sites without anyone registering their site by hand, and without the service storing per-organization data.
 :page-audience: Maintainers of Private Docs Login and the Antora Supplemental docs
 :page-usage-context: Decision record for removing per-site registration from the shared sign-in service
 :page-orig-author: Grok 4.7 on behalf of Ryan Johnson
@@ -17,11 +17,13 @@ Last updated:: {page-last-edited}
 ****
 endif::[]
 
-Status: proposal. Nothing here is built.
+Status: implemented on 2026-12-12 in https://github.com/dev-centr/private-docs-login[dev-centr/private-docs-login^] and live at https://login.devcentr.org/register[login.devcentr.org/register^]. The sections below keep the design as decided; <<as-built>> lists where the build differs.
 
-The goal: one GitHub App that Ryan owns, and one hosted sign-in service. A third-party organization installs the app, points its docs site at the service, and gets private team-docs sign-in. The service keeps no per-organization or per-user records, and membership comes from GitHub on each sign-in.
+The service is for any static site that needs a login. An Antora docs hub behind Cloudflare Access is one example.
 
-== What exists today
+The goal: one GitHub App that Ryan owns, and one hosted sign-in service. A third-party organization installs the app, registers its site, points the site at the service, and gets a private sign-in. The service keeps no per-organization or per-user records, and membership comes from GitHub on each sign-in.
+
+== What existed before
 
 The service (https://github.com/dev-centr/private-docs-login[dev-centr/private-docs-login^]) already does most of this:
 
@@ -129,3 +131,13 @@ Skipping it is possible when relying parties use PKCE, which the service should 
 * A leaked client key lets someone mint valid client secrets, but not passes: passes need the signing key and a real GitHub sign-in. Rotate on suspicion.
 * The shared service sees every reader's primary email and organization names at sign-in. State that plainly in the install setup page, as it does today.
 * Cloudflare Access needs a client secret, so the design cannot be public-client only.
+
+
+[[as-built]]
+== As built
+
+* *Client credentials.* `client_id` is `v<N>.<base64url JSON>` with `rd` (redirect URLs), `acct` (organization or personal account) and `iat`. `client_secret` is the base64url HMAC-SHA256 of the client id under the client key `PRIVATE_DOCS_LOGIN_CLIENT_KEY` (value `v<N>:<base64url>`). `PRIVATE_DOCS_LOGIN_CLIENT_KEY_PREVIOUS` keeps credentials from the previous key version valid during a rotation. Revoked client ids are listed by SHA-256 in the issuer config.
+* *Registration.* `/register` offers an organization site (the registrant must be an active admin of the organization, checked with `GET /user/memberships/orgs/<org>`, and the app must be installed there) or a personal site (only the registrant may sign in). It uses the app's single `/github/callback`, shows the credentials once and stores nothing.
+* *Sealed state.* The sign-in state, the one-time code and the access token are AES-GCM blobs under a key derived with HKDF from the client key. The only stored rows are redeemed code ids, five minutes each. Sign-ins started before the change still finish through the old stored rows.
+* *Static clients.* Clients configured in the issuer config, such as `cloudflare-access`, work as before.
+* *Not built.* PKCE is not required, there is no browser-binding cookie on the sign-in state (as before), and rate limiting of `/register` is left to a Cloudflare rule.

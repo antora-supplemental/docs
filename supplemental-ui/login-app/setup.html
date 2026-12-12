@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Create your org's Antora Docs Login app</title>
-<meta name="description" content="Create a GitHub App for your organization from a manifest so you can host your own private docs sign-in.">
+<title>Create your org's Private Site Login app</title>
+<meta name="description" content="Create a GitHub App for your organization from a manifest so you can host your own private site sign-in.">
 <link rel="canonical" href="https://docs.antora-supplemental.org/_/login-app/setup.html">
 <link rel="icon" href="antora-docs-login-logo-512.png">
 <style>
@@ -39,11 +39,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <div class="brand">
 <img src="antora-docs-login-logo-512.png" alt="" width="64" height="64">
 <div>
-<h1>Create your org's Antora Docs Login app</h1>
+<h1>Create your org's Private Site Login app</h1>
 <p class="muted" style="margin:0">Self-host option. Most organizations should install the shared app instead; see the how-to.</p>
 </div>
 </div>
-<p>This page creates a GitHub App that belongs to your organization, so you can run your own private-docs sign-in service. You hold the client secret; nobody else does. The page only builds the request from the <a href="login-app-manifest.json">manifest</a> and sends it to github.com.</p>
+<p>This page creates a GitHub App that belongs to your organization, so you can run your own sign-in service for private static sites. You hold the client secret; nobody else does. The page only builds the request from the <a href="login-app-manifest.json">manifest</a> and sends it to github.com.</p>
 <p><a href="https://docs.antora-supplemental.org/home/how-to/antora-docs-login-app/">Read the how-to</a> first if you are not sure which path you need.</p>
 <noscript><p class="bad">This page needs JavaScript to build the request to GitHub.</p></noscript>
 
@@ -54,9 +54,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <input id="org" type="text" required pattern="[A-Za-z0-9]([A-Za-z0-9-]{0,38})" placeholder="FoodTruckNerdz" spellcheck="false">
 <label for="issuer">Login service URL</label>
 <input id="issuer" type="text" required placeholder="https://login.example.org" spellcheck="false" inputmode="url">
-<p class="muted">The https address where your Private Docs Login service runs. GitHub sends members back to <code id="cb-preview">&hellip;/github/callback</code> after they sign in.</p>
+<p class="muted">The https address where your sign-in service (the Private Docs Login issuer) runs. GitHub sends members back to <code id="cb-preview">&hellip;/github/callback</code> after they sign in.</p>
 <label for="label">Name label <span class="muted">(optional, used in the app name)</span></label>
-<input id="label" type="text" maxlength="16" placeholder="same as the organization" spellcheck="false">
+<input id="label" type="text" maxlength="15" placeholder="same as the organization" spellcheck="false">
 <p class="muted">App name: <strong id="app-name">&hellip;</strong> <span id="name-note"></span></p>
 <div class="row"><button type="submit">Continue to GitHub</button></div>
 <p class="muted">You must be an owner of the organization. GitHub shows the app's permissions (organization members: read; email addresses: read), then asks you to confirm before it creates anything. The app is private, has no webhook and subscribes to no events.</p>
@@ -127,7 +127,7 @@ function cleanIssuer(raw){
 }
 function appName(){
   var label=$("label").value.trim()||$("org").value.trim();
-  return label+" Antora Docs Login";
+  return label+" Private Site Login";
 }
 function render(){
   var n=appName();
@@ -203,7 +203,7 @@ function commands(){
   $("cmd-ps").textContent=ps.join("\n");
   var org=load("login-app-org")||"ORG";
   var label=load("login-app-label")||org;
-  var slug=(label+" Antora Docs Login").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  var slug=(label+" Private Site Login").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   $("install-link").href="https://github.com/apps/"+encodeURIComponent(slug)+"/installations/new";
   $("apps-link").href="https://github.com/organizations/"+encodeURIComponent(org)+"/settings/apps";
 }

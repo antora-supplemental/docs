@@ -22,6 +22,6 @@ GitHub and GitLab organization members sign in through their org's installation.
 
 The how-to is published on the Dev-Centr docs site: https://docs.devcentr.org/tools/private-docs-login/how-to/[How to host the issuer^].
 
-To set up sign-in for your own organization, see xref:how-to/antora-docs-login-app.adoc[Private docs sign-in with GitHub]. It covers installing the shared app, hosting your own service with an app created from a manifest, why each organization that self-hosts creates its own app, and moving from the older GitHub OAuth sign-in.
+To set up sign-in for your own organization, see xref:how-to/antora-docs-login-app.adoc[Private site sign-in with GitHub]. The service works for any private static site. The page covers installing the shared app and registering a site at https://login.devcentr.org/register[login.devcentr.org/register^], hosting your own service with an app created from a manifest, why each organization that self-hosts creates its own app, and moving from the older GitHub OAuth sign-in.
 
 Source: https://github.com/dev-centr/private-docs-login[private-docs-login^].
