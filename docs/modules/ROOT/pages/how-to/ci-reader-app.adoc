@@ -139,6 +139,19 @@ The app's repository list and the secret's repository list are separate.
 The first controls what the token can read.
 The second controls which workflows can mint a token.
 
+== How the app's access reaches your build
+
+The app itself never appears in the workflow.
+The workflow holds two organization secrets, the app's client id and its private key, and turns them into an ordinary token string:
+
+. The organization secrets `ANTORA_CI_READER_CLIENT_ID` and `ANTORA_CI_READER_PRIVATE_KEY` are readable by the repositories you scoped them to.
+. The step `actions/create-github-app-token` signs a short request with the private key and asks GitHub for an installation token for `owner`, limited to the listed `repositories`.
+. The step's output `steps.app-token.outputs.token` is that token string. It is valid for one hour, and the action revokes it when the job ends.
+. The build step puts the token into `GIT_CREDENTIALS` as `https://x-access-token:<token>@github.com`. Antora reads that variable when it clones a private content source, so from Antora's point of view the token works exactly like the personal access token it replaces.
+
+The token is masked in the logs.
+Until the app is created, installed and its secrets saved, the mint step fails and so does the build.
+
 == Mint a token in a workflow
 
 Check the latest major of the action before you copy this.
@@ -189,34 +202,12 @@ If another step runs plain `git` against private repositories (a submodule check
 
 Set `APP_TOKEN` in the environment of each later step that needs it.
 
-== Keep the old token as a fallback while you switch
-
-During the switch a workflow can use the app token when the secrets exist and fall back to the personal access token when they do not:
-
-[source,yaml]
-----
-    env:
-      HAS_CI_READER: ${{ secrets.ANTORA_CI_READER_PRIVATE_KEY != '' }}
-    steps:
-      - name: Mint a short-lived read token
-        id: app-token
-        if: env.HAS_CI_READER == 'true'
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ secrets.ANTORA_CI_READER_CLIENT_ID }}
-          private-key: ${{ secrets.ANTORA_CI_READER_PRIVATE_KEY }}
-          owner: <org>
-          repositories: |
-            <repo1>
-          permission-contents: read
-
-      - name: Build the Antora site
-        env:
-          GIT_CREDENTIALS: https://x-access-token:${{ steps.app-token.outputs.token || secrets.OLD_PAT_SECRET }}@github.com
-        run: npx antora antora-playbook.yml
-----
-
-Remove the fallback and the old secret once a deploy has succeeded on the app token.
+[NOTE]
+====
+Optional: if a repository still has a personal access token secret from before the switch, do not use it as a fallback.
+Rely on the app only, and delete the old secret once the app is installed.
+A fallback hides a broken app setup until the token expires.
+====
 
 == Reference
 
