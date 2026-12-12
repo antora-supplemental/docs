@@ -9,6 +9,13 @@
 * *How-to.* New page xref:how-to/ci-reader-app.adoc[Antora CI Reader app] covers why an app beats a personal access token, why each organization creates its own app (private-key custody), selected-repository secret visibility, installing on selected repositories, and a workflow using `actions/create-github-app-token@v3` with `owner` and `repositories`, passed to Antora as `GIT_CREDENTIALS` or to git through a credential helper.
 * *Changelog location.* The hub changelog moves into the Antora module at `docs/modules/ROOT/pages/changelog.adoc`; the root `CHANGELOG.adoc` is now a stub.
 
+=== Antora Docs Login app
+
+* *Self-host manifest and setup page.* The hub serves https://docs.antora-supplemental.org/_/login-app/setup.html[a setup page^] and a https://docs.antora-supplemental.org/_/login-app/login-app-manifest.json[GitHub App manifest^] (`supplemental-ui/login-app/`) that creates a private GitHub App named `<Org> Antora Docs Login` (organization members read, email addresses read, no webhook, no events, callback `<service>/github/callback`). The page converts the one-time code and pipes the app id, client id and client secret into `wrangler secret put` without echoing them.
+* *Logo.* A 512 by 512 PNG (`antora-docs-login-logo-512.png`) and its SVG source, from the Antora Supplemental mark, for the manual logo upload that a manifest cannot do.
+* *How-to.* New page xref:how-to/antora-docs-login-app.adoc[Private docs sign-in with GitHub] covers two paths (install the shared Private Docs Login app, or host your own), why the GitHub client secret cannot be shared, the naming and branding convention, what each path keeps, and migrating from the Cloudflare Access GitHub (OAuth) login. The Private docs login page links to it.
+* *Proposal.* xref:proposals/shared-docs-login-broker.adoc[Shared docs login broker] lists what stops the shared service from being self-service today and designs self-describing client credentials, a signed pass format and key rotation.
+
 == Unreleased
 
 * **Facto v0.5 and Valentus 4.** Moved the hub from the rolling Facto `v0.2` line and the Valentus `v3` bundle to the rolling Facto `v0.5` line (currently 0.5.14) and the rolling Valentus `v4` bundle (currently 4.3.10), and refreshed the lockfile. The hub's footer override now includes the Valentus 4 light/dark toggle slot, and its footer scripts drop the removed `site-dark-mode.js` and load the Valentus 4 fragment-jump, table-scroll, and breadcrumb-scroll scripts.
