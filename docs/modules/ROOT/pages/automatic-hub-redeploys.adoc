@@ -165,6 +165,25 @@ A push made with `GITHUB_TOKEN` does not start another workflow run, so the comm
 
 Exact pins are not rolling: an npm version such as `"0.2.3"`, or a full tag such as `#v0.6.6`, stays where it is and is bumped by a normal dependency update.
 
+[[older-notify-workflow]]
+== The older `notify-docs-hub-extension.yml` workflows
+
+Several extension repositories still carry an older workflow, `.github/workflows/notify-docs-hub-extension.yml`.
+It differs from the release signal in three ways:
+
+* It runs on pushes to `main` that touch code paths, on `release: published`, and on manual dispatch.
+* It pokes only `antora-supplemental/docs`, not the other hubs.
+* It uses the same `DOCS_DISPATCH_TOKEN` secret and also exits quietly when the secret is unset.
+
+Its `release: published` trigger never fires for releases that the release workflow creates, because GitHub does not start new workflow runs from events caused by the workflow's own `GITHUB_TOKEN`.
+The facto-stack and Valentus releases are created that way (their release author is `github-actions[bot]`), and none of the recorded runs of the older workflow on those two repositories came from a `release` event.
+So the `notify-hubs` job inside `release.yml` is the release signal, and the `release: published` trigger adds nothing there.
+
+The push trigger does still run.
+On facto-stack and valentus-theme, the release commit is pushed to `main` shortly before the tag, so once `DOCS_DISPATCH_TOKEN` is set, that push pokes `antora-supplemental/docs` early, before the rolling tag has moved, and `notify-hubs` pokes it again after the release.
+The early run rebuilds the previous rolling commit, which is harmless because the later run refreshes the lock, but it is a duplicate build of that one hub.
+The other hubs are poked only by `notify-hubs`.
+
 == Required token: `DOCS_DISPATCH_TOKEN`
 
 Sending `repository_dispatch` needs write access to the target repository's contents (the `repository_dispatch` permission), on every hub in the list.

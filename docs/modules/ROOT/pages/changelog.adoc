@@ -6,6 +6,7 @@
 === Automatic hub redeploys on extension releases
 
 * *New page.* xref:automatic-hub-redeploys.adoc[Automatic hub redeploys on extension releases] explains how a facto-stack or Valentus release signals every consumer hub to rebuild and redeploy: the producer `notify-hubs` job, the reusable `docs-hub-extension-dispatch.yml` in `antora-supplemental/.github`, the hub listener types, the lock refresh on `extension-updated` and the lockfile commit-back, the required `DOCS_DISPATCH_TOKEN`, and how a third-party hub opts in.
+* *Older notify workflows.* The page now explains the older `notify-docs-hub-extension.yml` workflows: their `release: published` trigger does not fire for releases created with `GITHUB_TOKEN`, and their push trigger can cause one extra early rebuild of `antora-supplemental/docs`.
 
 === Antora CI Reader app
 
