@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Create your org's Antora CI Reader app</title>
+<meta name="description" content="Create a GitHub App for your organization from a manifest so CI can read your private repositories with short-lived tokens.">
+<link rel="canonical" href="https://docs.antora-supplemental.org/_/ci-reader/setup.html">
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--muted:#57606a;--line:#d0d7de;--accent:#0b5fff;--code:#f6f8fa;--ok:#116329;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b3;--line:#30363d;--accent:#58a6ff;--code:#161b22;--ok:#56d364;--bad:#ff7b72}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 .5rem}
+h2{font-size:1.2rem;margin:2rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+label{display:block;font-weight:600;margin:1rem 0 .25rem}
+input[type=text]{width:100%;max-width:26rem;padding:.5rem .6rem;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+button{font:inherit;padding:.55rem 1rem;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.secondary{background:transparent;color:var(--accent)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;overflow-x:auto;font-size:.88rem;line-height:1.45}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.card{border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1rem 0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Create your org's Antora CI Reader app</h1>
+<p class="muted">A GitHub App that lets your CI read your organization's private repositories with short-lived tokens, instead of a personal access token that expires or belongs to one person. Each organization creates its own copy, so only your org holds the private key.</p>
+<p><a href="https://docs.antora-supplemental.org/home/how-to/ci-reader-app/">Read the how-to</a> for why and for the workflow snippet. This page only creates the app from the <a href="ci-reader-manifest.json">manifest</a>; nothing is sent anywhere except to github.com.</p>
+<noscript><p class="bad">This page needs JavaScript to build the request to GitHub.</p></noscript>
+
+<section id="step-create" class="card">
+<h2 style="margin-top:0">Step 1. Create the app</h2>
+<form id="create" autocomplete="off">
+<label for="org">GitHub organization name</label>
+<input id="org" type="text" required pattern="[A-Za-z0-9]([A-Za-z0-9-]{0,38})" placeholder="FoodTruckNerdz" spellcheck="false">
+<label for="label">Name label <span class="muted">(optional, used in the app name)</span></label>
+<input id="label" type="text" maxlength="17" placeholder="same as the organization" spellcheck="false">
+<p class="muted">App name: <strong id="app-name">&hellip;</strong> <span id="name-note"></span></p>
+<div class="row"><button type="submit">Continue to GitHub</button></div>
+<p class="muted">You must be an owner of the organization. GitHub shows the app's permissions (contents: read, metadata: read) and asks you to confirm before it creates anything.</p>
+<p id="create-error" class="bad" role="alert" hidden></p>
+</form>
+</section>
+
+<section id="step-finish" class="card" hidden>
+<h2 style="margin-top:0">Step 2. Finish: convert the code and save the secrets</h2>
+<p>GitHub sent you back with a one-time code (valid for one hour, usable once).</p>
+<p id="state-warning" class="bad" hidden>The state value did not match the one this browser sent. Do not use this code unless you started the request from this page.</p>
+<label for="code">Code</label>
+<input id="code" type="text" readonly>
+<label for="org2">Organization</label>
+<input id="org2" type="text" spellcheck="false">
+<label for="repos">Repositories that may read the secrets <span class="muted">(comma separated)</span></label>
+<input id="repos" type="text" placeholder="docs" spellcheck="false">
+<h3>Bash (macOS, Linux, Git Bash, WSL)</h3>
+<pre id="cmd-bash"></pre>
+<div class="row"><button type="button" class="secondary" data-copy="cmd-bash">Copy</button></div>
+<h3>PowerShell</h3>
+<pre id="cmd-ps"></pre>
+<div class="row"><button type="button" class="secondary" data-copy="cmd-ps">Copy</button></div>
+<p class="muted">The conversion returns the app id, client id and the private key (PEM). These commands pipe the PEM straight into an organization secret and print only the id, slug and client id. They need the GitHub CLI signed in with the <code>admin:org</code> scope (<code>gh auth refresh -s admin:org</code>) and <code>jq</code> for the bash variant. The bare call is <code id="bare"></code>.</p>
+</section>
+
+<section id="step-install" class="card" hidden>
+<h2 style="margin-top:0">Step 3. Install the app on selected repositories</h2>
+<p>Open the app's install page, choose your organization, pick <strong>Only select repositories</strong>, and tick every private repository CI must read (not more).</p>
+<p><a id="install-link" href="#" rel="noopener">Install the app</a> <span class="muted">(the slug is a guess from the app name; use the <code>html_url</code> from the command output if it differs)</span></p>
+<p><a id="apps-link" href="#" rel="noopener">Your organization's GitHub Apps</a></p>
+</section>
+
+<section id="step-installed" class="card" hidden>
+<h2 style="margin-top:0">Installed</h2>
+<p class="ok">GitHub reports the app is installed on this organization (installation <span id="installation-id"></span>).</p>
+<p>Next, mint tokens in your workflow with <code>actions/create-github-app-token</code>. The how-to has the snippet.</p>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var base=location.origin+location.pathname;
+var manifestUrl=new URL("ci-reader-manifest.json",base).toString();
+var ORG_RE=/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+var manifestText=null;
+var store=function(k,v){try{sessionStorage.setItem(k,v);}catch(e){}};
+var load=function(k){try{return sessionStorage.getItem(k)||"";}catch(e){return "";}};
+
+function loadManifest(){
+  if(manifestText!==null)return Promise.resolve(manifestText);
+  return fetch(manifestUrl,{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("manifest HTTP "+r.status);
+    return r.text();
+  }).then(function(t){manifestText=t;return t;});
+}
+function appName(){
+  var label=$("label").value.trim()||$("org").value.trim();
+  return label+" Antora CI Reader";
+}
+function renderName(){
+  var n=appName();
+  $("app-name").textContent=n;
+  var long=n.length>34;
+  $("name-note").textContent=long?"(GitHub allows 34 characters; shorten the name label)":"";
+  $("name-note").className=long?"bad":"muted";
+  return !long;
+}
+function fill(template,org,label,redirect){
+  var m=JSON.parse(template);
+  var s=JSON.stringify(m)
+    .split("{{org}}").join(label)
+    .split("{{redirect_url}}").join(redirect);
+  return s;
+}
+function randomState(){
+  var a=new Uint8Array(16);crypto.getRandomValues(a);
+  return Array.prototype.map.call(a,function(b){return("0"+b.toString(16)).slice(-2);}).join("");
+}
+function showError(msg){var e=$("create-error");e.textContent=msg;e.hidden=!msg;}
+
+$("org").addEventListener("input",renderName);
+$("label").addEventListener("input",renderName);
+$("org").value=load("ci-reader-org");
+renderName();
+
+$("create").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  showError("");
+  var org=$("org").value.trim();
+  if(!ORG_RE.test(org)){showError("Enter the organization's GitHub login (letters, digits, hyphens).");return;}
+  if(!renderName()){showError("The app name is longer than 34 characters. Shorten the name label.");return;}
+  var label=$("label").value.trim()||org;
+  loadManifest().then(function(t){
+    var state=randomState();
+    store("ci-reader-state",state);
+    store("ci-reader-org",org);
+    store("ci-reader-label",label);
+    var f=document.createElement("form");
+    f.method="post";
+    f.action="https://github.com/organizations/"+encodeURIComponent(org)+"/settings/apps/new?state="+state;
+    var i=document.createElement("input");
+    i.type="hidden";i.name="manifest";i.value=fill(t,org,label,base);
+    f.appendChild(i);
+    document.body.appendChild(f);
+    f.submit();
+  }).catch(function(e){showError("Could not load the manifest: "+e.message);});
+});
+
+function commands(){
+  var code=$("code").value,org=$("org2").value.trim()||"ORG",repos=($("repos").value.trim().replace(/\s+/g,""))||"REPO1,REPO2";
+  var conv="/app-manifests/"+code+"/conversions";
+  var tail=" --org "+org+" --visibility selected --repos "+repos;
+  $("bare").textContent="gh api -X POST "+conv;
+  $("cmd-bash").textContent=[
+    "conv=$(gh api -X POST "+conv+")",
+    "printf '%s' \"$conv\" | jq -r .pem       | gh secret set ANTORA_CI_READER_PRIVATE_KEY"+tail,
+    "printf '%s' \"$conv\" | jq -r .client_id | gh secret set ANTORA_CI_READER_CLIENT_ID"+tail,
+    "printf '%s' \"$conv\" | jq '{id, slug, client_id, html_url}'",
+    "unset conv"
+  ].join("\n");
+  $("cmd-ps").textContent=[
+    "$conv = gh api -X POST "+conv+" | Out-String | ConvertFrom-Json",
+    "$conv.pem       | gh secret set ANTORA_CI_READER_PRIVATE_KEY"+tail,
+    "$conv.client_id | gh secret set ANTORA_CI_READER_CLIENT_ID"+tail,
+    "$conv | Select-Object id, slug, client_id, html_url",
+    "Remove-Variable conv"
+  ].join("\n");
+  var label=load("ci-reader-label")||org;
+  var slug=(label+" Antora CI Reader").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  $("install-link").href="https://github.com/apps/"+encodeURIComponent(slug)+"/installations/new";
+  $("apps-link").href="https://github.com/organizations/"+encodeURIComponent(org)+"/settings/apps";
+}
+
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest("[data-copy]");
+  if(!b)return;
+  var t=$(b.getAttribute("data-copy")).textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy";},1500);});
+  }
+});
+
+var p=new URLSearchParams(location.search);
+var code=p.get("code"),inst=p.get("installation_id");
+if(code&&/^[A-Za-z0-9]+$/.test(code)){
+  $("step-create").hidden=true;
+  $("step-finish").hidden=false;
+  $("step-install").hidden=false;
+  $("code").value=code;
+  $("org2").value=load("ci-reader-org");
+  var st=p.get("state"),want=load("ci-reader-state");
+  $("state-warning").hidden=!!(st&&want&&st===want);
+  ["org2","repos"].forEach(function(id){$(id).addEventListener("input",commands);});
+  commands();
+}else if(inst&&/^[0-9]+$/.test(inst)){
+  $("step-create").hidden=true;
+  $("step-installed").hidden=false;
+  $("installation-id").textContent=inst;
+}
+})();
+<\/script>
+</body>
+</html>

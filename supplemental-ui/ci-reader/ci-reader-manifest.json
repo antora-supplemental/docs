@@ -1,0 +1,17 @@
+{
+  "name": "{{org}} Antora CI Reader",
+  "url": "https://docs.antora-supplemental.org/home/how-to/ci-reader-app/",
+  "description": "Read-only access to this organization's private repositories so CI can fetch Antora content sources with short-lived installation tokens.",
+  "hook_attributes": {
+    "url": "https://docs.antora-supplemental.org/home/how-to/ci-reader-app/",
+    "active": false
+  },
+  "redirect_url": "{{redirect_url}}",
+  "setup_url": "{{redirect_url}}",
+  "public": false,
+  "default_permissions": {
+    "contents": "read",
+    "metadata": "read"
+  },
+  "default_events": []
+}

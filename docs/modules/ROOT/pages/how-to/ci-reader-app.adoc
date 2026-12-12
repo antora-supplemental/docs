@@ -1,0 +1,226 @@
+= Give CI read access to private repositories with an Antora CI Reader app
+:description: Create a GitHub App for your organization from a manifest so CI can read private repositories with short-lived tokens instead of an expiring personal access token.
+:page-audience: Org owners and docs maintainers whose Antora build reads private repositories
+:page-usage-context: Replacing a personal access token in a docs deploy workflow
+:page-orig-author: Grok 4.7 on behalf of Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=grok-4.7
+:page-last-edited: 2026-12-12
+:setup-url: https://docs.antora-supplemental.org/_/ci-reader/setup.html
+:manifest-url: https://docs.antora-supplemental.org/_/ci-reader/ci-reader-manifest.json
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Usage context:: {page-usage-context}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+An Antora build that aggregates private repositories needs a credential that can read them.
+A personal access token works until it expires, and it belongs to one person.
+An Antora CI Reader is a small GitHub App that your organization owns.
+Each workflow run exchanges the app's private key for a token that lasts one hour and reads only the repositories you name.
+
+To create one, open the {setup-url}[setup page^], type your organization's name, and follow the steps below.
+The page builds the app from the {manifest-url}[manifest^] and sends you to GitHub to confirm.
+
+== Why an app beats a personal access token
+
+[cols="1,2,2"]
+|===
+| | Personal access token | CI Reader app
+
+| Owner
+| One person's account. If that account loses access to the organization, the build breaks.
+| The organization.
+
+| Lifetime
+| Fixed expiry (or none, which is worse). Someone must remember to renew it.
+| The private key does not expire. Every token minted from it lasts one hour.
+
+| Scope
+| Often every repository the person can see.
+| Only the repositories you install it on. Contents and metadata, read-only.
+
+| Audit and revocation
+| Tied to the person.
+| Uninstall or suspend the app from the organization's settings without touching anyone's account.
+|===
+
+== Why each organization creates its own app
+
+You could imagine one public app that every organization installs.
+To mint a token the workflow must hold the app's private key, so one public app would mean either giving every installing organization the key, or running a service that holds the key and hands out tokens for everyone's repositories.
+Either way a single leak exposes every installation.
+
+A GitHub App manifest avoids that.
+The manifest is a JSON file that pre-fills the name, the permissions and the settings.
+GitHub creates the app inside your organization and returns a private key that only you receive.
+The app, the key and the installation all stay under your control, and the manifest is the only shared part.
+
+The manifest sets:
+
+* *Name:* the organization's name label plus "Antora CI Reader" (GitHub allows 34 characters).
+* *Permissions:* contents read and metadata read. Nothing else.
+* *Webhook:* none (`hook_attributes.active` is false) and no events.
+* *Visibility:* private (`public` is false), so only your organization can install it.
+* *Redirect and setup URL:* the setup page, which reads the one-time code GitHub sends back.
+
+== Create the app
+
+. Open the {setup-url}[setup page^] while signed in to GitHub as an owner of the organization.
+. Type the organization's login (for example `FoodTruckNerdz`) and choose *Continue to GitHub*. The page posts the filled-in manifest to `+https://github.com/organizations/<org>/settings/apps/new+`.
+. Review the app on GitHub and choose *Create GitHub App*.
+. GitHub redirects back to the setup page with a one-time code in the address. The page shows the code and the commands for the next section. The code is valid for one hour and works once.
+
+== Convert the code and save the secrets without echoing the key
+
+Converting the code returns the app id, the client id and the private key (PEM):
+
+[source,shell]
+----
+gh api -X POST /app-manifests/<code>/conversions
+----
+
+Do not let that response land in a terminal log or a file.
+Keep it in a shell variable and pipe each value straight into an organization secret.
+You need the GitHub CLI signed in with the `admin:org` scope (`gh auth refresh -s admin:org`).
+
+.Bash, macOS, Linux, Git Bash or WSL
+[source,shell]
+----
+conv=$(gh api -X POST /app-manifests/<code>/conversions)
+printf '%s' "$conv" | jq -r .pem       | gh secret set ANTORA_CI_READER_PRIVATE_KEY --org <org> --visibility selected --repos <repo1>,<repo2>
+printf '%s' "$conv" | jq -r .client_id | gh secret set ANTORA_CI_READER_CLIENT_ID  --org <org> --visibility selected --repos <repo1>,<repo2>
+printf '%s' "$conv" | jq '{id, slug, client_id, html_url}'
+unset conv
+----
+
+.PowerShell
+[source,powershell]
+----
+$conv = gh api -X POST /app-manifests/<code>/conversions | Out-String | ConvertFrom-Json
+$conv.pem       | gh secret set ANTORA_CI_READER_PRIVATE_KEY --org <org> --visibility selected --repos <repo1>,<repo2>
+$conv.client_id | gh secret set ANTORA_CI_READER_CLIENT_ID  --org <org> --visibility selected --repos <repo1>,<repo2>
+$conv | Select-Object id, slug, client_id, html_url
+Remove-Variable conv
+----
+
+The last command prints only identifiers.
+Keep the `slug` or `html_url` for the install step.
+To rotate the key later, generate a new one in the app's settings under *Private keys*, update the secret, then delete the old key.
+
+NOTE: The secret is named `ANTORA_CI_READER_CLIENT_ID` because `actions/create-github-app-token` deprecated its `app-id` input in favor of `client-id`. The client id is not confidential, so an organization variable works too.
+
+== Organization secret visibility
+
+An organization secret has a visibility: all repositories, private repositories, or selected repositories.
+Choose *selected repositories* (`--visibility selected --repos ...`).
+Only workflows in the repositories you list can read the secret.
+Adding another docs repository later is one more entry in the secret's repository list, or `gh secret set ... --repos` again with the longer list.
+The private key never needs to be visible to repositories that only build code.
+
+Secrets are not passed to workflows triggered by pull requests from forks, so deploy workflows that need the app token should run on pushes, tags or manual dispatch from the organization's own repositories.
+
+== Install the app on selected repositories
+
+Creating the app does not give it access to anything.
+It reads a repository only after it is installed there.
+
+. Open the app's install page: `+https://github.com/apps/<slug>/installations/new+` (the setup page offers a link), or go to the organization's *Settings*, *GitHub Apps*, the app, *Install App*.
+. Choose the organization.
+. Choose *Only select repositories* and tick exactly the private repositories your Antora playbook reads. Public repositories need no installation.
+. Choose *Install*.
+
+The app's repository list and the secret's repository list are separate.
+The first controls what the token can read.
+The second controls which workflows can mint a token.
+
+== Mint a token in a workflow
+
+Check the latest major of the action before you copy this.
+At the time of writing, `actions/create-github-app-token@v3` runs on the Node 24 runner runtime and takes `client-id`.
+
+[source,yaml]
+----
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Mint a short-lived read token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.ANTORA_CI_READER_CLIENT_ID }}
+          private-key: ${{ secrets.ANTORA_CI_READER_PRIVATE_KEY }}
+          owner: <org>
+          repositories: |
+            <repo1>
+            <repo2>
+          permission-contents: read
+
+      - name: Build the Antora site
+        env:
+          # Antora reads GIT_CREDENTIALS when a content source is a private repository.
+          GIT_CREDENTIALS: https://x-access-token:${{ steps.app-token.outputs.token }}@github.com
+        run: npx antora antora-playbook.yml
+----
+
+`owner` is the organization the app is installed on, and `repositories` narrows the token to the repositories this job reads.
+The token is revoked automatically when the job ends.
+
+Antora's `GIT_CREDENTIALS` setting is one way to pass the token.
+If another step runs plain `git` against private repositories (a submodule checkout, or a package install from a private git dependency), register a credential helper instead of writing the token into the remote URL:
+
+[source,yaml]
+----
+      - name: Let git read the private repositories
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          git config --global credential.helper \
+            '!f() { test "$1" = get && echo username=x-access-token && echo "password=$APP_TOKEN"; }; f'
+----
+
+Set `APP_TOKEN` in the environment of each later step that needs it.
+
+== Keep the old token as a fallback while you switch
+
+During the switch a workflow can use the app token when the secrets exist and fall back to the personal access token when they do not:
+
+[source,yaml]
+----
+    env:
+      HAS_CI_READER: ${{ secrets.ANTORA_CI_READER_PRIVATE_KEY != '' }}
+    steps:
+      - name: Mint a short-lived read token
+        id: app-token
+        if: env.HAS_CI_READER == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.ANTORA_CI_READER_CLIENT_ID }}
+          private-key: ${{ secrets.ANTORA_CI_READER_PRIVATE_KEY }}
+          owner: <org>
+          repositories: |
+            <repo1>
+          permission-contents: read
+
+      - name: Build the Antora site
+        env:
+          GIT_CREDENTIALS: https://x-access-token:${{ steps.app-token.outputs.token || secrets.OLD_PAT_SECRET }}@github.com
+        run: npx antora antora-playbook.yml
+----
+
+Remove the fallback and the old secret once a deploy has succeeded on the app token.
+
+== Reference
+
+* Setup page: {setup-url}[{setup-url}^]
+* Manifest: {manifest-url}[{manifest-url}^]
+* https://docs.github.com/en/apps/sharing-github-apps/registering-a-github-app-from-a-manifest[GitHub: registering a GitHub App from a manifest^]
+* https://github.com/actions/create-github-app-token[actions/create-github-app-token^]
