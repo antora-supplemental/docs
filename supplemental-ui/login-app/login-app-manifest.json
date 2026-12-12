@@ -1,0 +1,15 @@
+{
+  "name": "{{label}} Antora Docs Login",
+  "url": "https://docs.antora-supplemental.org/home/how-to/antora-docs-login-app/",
+  "description": "Lets members of this organization sign in to its private Antora documentation. Reads organization membership and the verified primary email only. Part of the Antora Supplemental family of apps.",
+  "redirect_url": "{{redirect_url}}",
+  "callback_urls": ["{{issuer}}/github/callback"],
+  "setup_url": "{{issuer}}/github/setup",
+  "request_oauth_on_install": false,
+  "public": false,
+  "default_permissions": {
+    "members": "read",
+    "emails": "read"
+  },
+  "default_events": []
+}

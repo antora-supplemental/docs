@@ -1,0 +1,131 @@
+= Shared docs login broker
+:description: Proposal to let any GitHub organization use one shared private-docs sign-in service without anyone registering their site by hand, and without the service storing per-organization data.
+:page-audience: Maintainers of Private Docs Login and the Antora Supplemental docs
+:page-usage-context: Decision record for removing per-site registration from the shared sign-in service
+:page-orig-author: Grok 4.7 on behalf of Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Grok Bot; model=unknown
+:page-last-edited: 2026-12-12
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Usage context:: {page-usage-context}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+Status: proposal. Nothing here is built.
+
+The goal: one GitHub App that Ryan owns, and one hosted sign-in service. A third-party organization installs the app, points its docs site at the service, and gets private team-docs sign-in. The service keeps no per-organization or per-user records, and membership comes from GitHub on each sign-in.
+
+== What exists today
+
+The service (https://github.com/dev-centr/private-docs-login[dev-centr/private-docs-login^]) already does most of this:
+
+* *One published, public GitHub App,* Private Docs Login. Its client secret lives in the service's secrets.
+* *Live membership.* At sign-in the service asks GitHub for the reader's app installations (`GET /user/installations`). The `groups` claim lists only organizations that installed the app and that the reader belongs to. Nothing is cached.
+* *A signed pass.* An RS256 ID token with `iss`, `aud`, `sub`, `email`, `email_verified`, `groups` and a ten-minute lifetime. Relying parties verify it against `/jwks`. Old public keys can stay in `/jwks` during a rotation (`PRIVATE_DOCS_LOGIN_PREVIOUS_JWKS`).
+* *Short-lived state only.* Pending sign-ins (10 minutes), one-time codes (5 minutes) and access tokens (10 minutes) sit in D1 or SQLite with a time to live. There is no user or organization table.
+
+== The gaps
+
+[cols="1,3,3",options="header"]
+|===
+| # | Gap | Effect
+
+| 1
+| *Clients are static config.* Each docs site is a `client` block with an id, a `secret-env` name and exact `redirect` URLs. The Worker bundles `deploy/cloudflare/issuer.sdl` and reads each secret from a Worker secret.
+| Adding a site means editing config, `wrangler secret put` and a deploy by the operator. The operator holds a record per site.
+
+| 2
+| *The required organization is not in the request.* The pass lists every installed organization the reader belongs to, and the site's rule picks one.
+| Correct, but a reader of an unrelated organization still completes a sign-in. Fine for privacy (the pass reveals only organizations that installed the app), wasteful for abuse control.
+
+| 3
+| *Sign-in state is stored.* Three short-lived tables.
+| A database is a dependency and a point of failure. The state could be sealed into the request instead.
+
+| 4
+| *One signing key and one set of client secrets, rotated by hand.*
+| No schedule, and no way to retire one site's secret without a redeploy.
+|===
+
+== Design
+
+=== Self-describing client credentials
+
+Replace the registry with credentials that carry their own registration and can be checked without a lookup.
+
+[source,text]
+----
+client_id     = v1.<base64url(JSON { "rd": ["https://team.cloudflareaccess.com/cdn-cgi/access/callback"], "org": "your-org", "iat": 1760000000 })>
+client_secret = base64url( HMAC-SHA256( clientKey[v1], client_id ) )
+----
+
+* The service recomputes the HMAC from `client_id` and compares in constant time. No table.
+* `rd` is the exact redirect list. The `/authorize` check stays an exact match.
+* `org` is an optional hint. When present, the service refuses early if the reader's installed organizations do not include it, and sets `groups` to that one value.
+* `clientKey[v1]` is a service secret. The version prefix lets the service accept the current and previous key during a rotation.
+
+=== Self-service registration
+
+A page, `/register`, signs the organization owner in with the app, then verifies ownership live: `GET /user/memberships/orgs/{org}` must return `role: admin` and `state: active`, and the app must be installed on that organization.
+The owner enters the callback URL.
+The page shows the client id and client secret once and stores nothing.
+Losing them means registering again, which issues a new pair.
+
+Abuse controls: a Cloudflare rate limit on `/register`, HTTPS-only redirects, and a small deny list of revoked client ids (the only stored data, and only for abuse).
+
+=== The signed pass
+
+Keep the existing ID token, with these changes:
+
+* `aud` is the client id.
+* `azp` repeats the client id for libraries that expect it.
+* `groups` is `["github:github.com:<org>"]` when the client named an organization, otherwise the existing list.
+* Lifetime stays at ten minutes. Relying parties that cache the pass longer set their own session length.
+
+=== Stateless sign-in state
+
+Seal the pending request into the `state` value sent to GitHub: an AES-GCM-encrypted, authenticated blob holding the client id, redirect, client state, nonce and an expiry.
+The one-time code becomes a signed, encrypted blob that expires in five minutes.
+Replay protection is the only stored item left: a ten-minute set of used code ids.
+Skipping it is possible when relying parties use PKCE, which the service should then require.
+
+=== Key rotation
+
+* *Signing key.* Rotate every 90 days. The `kid` carries the date (`2027-03`). Publish the new public key in `/jwks` a day before it signs. Keep the old public key listed for 24 hours after, which is longer than any pass lives and longer than a relying party caches the key set.
+* *Client key.* Version it in the client id (`v1`, `v2`). The service accepts the current and previous version, and `/register` issues only the current one. Retire the old one after 30 days and tell owners to re-register.
+* *GitHub client secret.* GitHub lets an app hold two secrets. Add the second, deploy, then delete the first.
+
+=== Endpoints
+
+[cols="2,3",options="header"]
+|===
+| Endpoint | Role
+
+| `/.well-known/openid-configuration`, `/authorize`, `/token`, `/userinfo`, `/jwks`
+| Exist today. `/authorize` and `/token` change to validate self-describing clients.
+
+| `/register`
+| New. Owner-only page that issues a client id and secret and stores nothing.
+
+| `/github/callback`, `/github/setup`
+| Exist today. Unchanged.
+|===
+
+== What the service would hold
+
+* Secrets: the GitHub App's client secret, the signing key, the client key and the sealing key.
+* Data: the revoked client-id deny list, and the ten-minute used-code set.
+* Nothing else. No organization list, member list or site list.
+
+== Risks and decisions
+
+* One service is a single point of failure for every organization that uses it. The self-host path in xref:how-to/antora-docs-login-app.adoc[Sign in to private docs with your GitHub organization] stays as the alternative.
+* A leaked client key lets someone mint valid client secrets, but not passes: passes need the signing key and a real GitHub sign-in. Rotate on suspicion.
+* The shared service sees every reader's primary email and organization names at sign-in. State that plainly in the install setup page, as it does today.
+* Cloudflare Access needs a client secret, so the design cannot be public-client only.

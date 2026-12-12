@@ -10,4 +10,5 @@ Draft proposals live here before they become extension READMEs, GitLab issues on
 
 * xref:proposals/soft-nav-page-toc.adoc[SoftNav page TOC and nav-hidden pages] — right-rail TOC after soft navigation; optional nav entries omitted from the left tree
 * xref:proposals/demo-data-catalog.adoc[Demo data catalog] — shared Antora fixtures for Valentus and extension demos (`demo-data` repo)
+* xref:proposals/shared-docs-login-broker.adoc[Shared docs login broker] — one hosted sign-in service and one GitHub App for any organization; self-describing client credentials; no per-organization records
 * xref:proposals/antora-next-shell.adoc[Antora next shell] — Pattern C split artifact; SolidStart reader; asciidoctor-d convert engine; parallel semver; upstream contribution not fork

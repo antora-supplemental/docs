@@ -4,7 +4,7 @@
 :page-usage-context: Referral from this docs hub to the Dev-Centr how-to
 :page-orig-author: Grok 4.7 on behalf of Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
-:page-last-edited: 2026-11-19
+:page-last-edited: 2026-12-12
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -21,5 +21,7 @@ Private docs login is a login provider for private documentation sites that use 
 GitHub and GitLab organization members sign in through their org's installation.
 
 The how-to is published on the Dev-Centr docs site: https://docs.devcentr.org/tools/private-docs-login/how-to/[How to host the issuer^].
+
+To set up sign-in for your own organization, see xref:how-to/antora-docs-login-app.adoc[Private docs sign-in with GitHub]. It covers installing the shared app, hosting your own service with an app created from a manifest, why each organization that self-hosts creates its own app, and moving from the older GitHub OAuth sign-in.
 
 Source: https://github.com/dev-centr/private-docs-login[private-docs-login^].
