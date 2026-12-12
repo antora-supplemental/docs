@@ -2,6 +2,7 @@
 
 == Unreleased
 
+* **Facto v0.5 and Valentus 4.** Moved the hub from the rolling Facto `v0.2` line and the Valentus `v3` bundle to the rolling Facto `v0.5` line (currently 0.5.14) and the rolling Valentus `v4` bundle (currently 4.3.10), and refreshed the lockfile. The hub's footer override now includes the Valentus 4 light/dark toggle slot, and its footer scripts drop the removed `site-dark-mode.js` and load the Valentus 4 fragment-jump, table-scroll, and breadcrumb-scroll scripts.
 * **Issuer article title.** The private-docs referral names the Dev-Centr article https://docs.devcentr.org/tools/private-docs-login/how-to/[How to host the issuer^].
 * **Private docs login how-to.** This page refers to the Dev-Centr how-to at https://docs.devcentr.org/tools/private-docs-login/how-to/[How to run it^]. The full instructions are not copied here. The playbook serves that URL. The page is published on the next Dev-Centr docs build.
 * **Login provider.** The private-docs how-to presents this as a login provider for private documentation sites that use OpenID Connect. An Antora site behind Cloudflare Access, or another OpenID Connect relying party, is one example. The GitHub App name is unchanged.
