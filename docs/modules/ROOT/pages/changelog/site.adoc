@@ -1,0 +1,67 @@
+= Docs Site Changelog
+:navtitle: Docs site
+:changelog-scope: site
+:toclevels: 3
+:description: Hub infrastructure, Valentus theme, Facto stack, and build/CI updates for docs.antora-supplemental.org.
+
+See also: xref:changelog.adoc[Combined Changelog].
+
+== 2026-12-18
+
+=== 4-scope changelog layout and Facto v0.5.18
+
+* Refreshed `@antora-supplemental/facto-stack` to `v0.5.18` (with `@antora-supplemental/changelog-aggregator` `v0.1.2`).
+* Split the hub changelog into four scopes (`changelog.adoc` combined index, `changelog/org.adoc`, `changelog/site.adoc`, component changelogs, and `docs/satellites.yml`) and emitted `/changelog-feed.json`.
+* Wired `antora-supplemental/changelog-aggregator` (`docs/`) into `antora-playbook.yml` and `siteNavTree`.
+
+== 2026-12-12
+
+=== Changelog moved to Antora module
+
+* The hub changelog moved into the Antora module at `docs/modules/ROOT/pages/changelog.adoc`; the root `CHANGELOG.adoc` is now a stub.
+
+== Unreleased
+
+* *Facto v0.5 and Valentus 4.* Moved the hub from the rolling Facto `v0.2` line and the Valentus `v3` bundle to the rolling Facto `v0.5` line and the rolling Valentus `v4` bundle, and refreshed the lockfile. The hub's footer override now includes the Valentus 4 light/dark toggle slot, and its footer scripts drop the removed `site-dark-mode.js` and load the Valentus 4 fragment-jump, table-scroll, and breadcrumb-scroll scripts.
+* *New components:* wired `related-docs` and `link-registry` docs into `content.sources` and the site-nav-tree forest; `facto-stack` **v0.2.67** added the link-registry extension.
+* *Rolling Facto pin:* floated `@antora-supplemental/facto-stack` on rolling minor git pin `#v0.2` (then `#v0.5`).
+* *Hub component `docs` -> `home`.* `docs/antora.yml` became `name: home` / `title: Antora Supplemental Docs`; the hub landing moved from `/docs/` to `/home/` with `:page-aliases: docs::...` on hub pages.
+* *Local content via facto-stack.* Removed `local-antora-playbook.yml` and `build:local`; `facto-stack` registers `antora-local-content-sources` (`ANTORA_LOCAL_SOURCES_CONFIRM_SEARCH=yes` for non-interactive builds).
+* *Hub on facto-stack as provider.* `antora-playbook.yml` registers `@antora-supplemental/facto-stack` (hub profile) instead of listing each member extension individually.
+* *Hub link-cache invalidation.* Deploy listens for `repository_dispatch` type `link-cache-invalidate`, maps payload `sources` / `urls` / `ref` to link-validator env, restores `.link-check-cache.json`, and deploys on dispatch.
+* *Tutorial + demo-data catalog:* added xref:tutorials/build-a-composable-antora-demo.adoc[Build a composable Antora demo] and xref:proposals/demo-data-catalog.adoc[Demo data catalog].
+* *SoftNav TOC & page-context:* `supplemental-ui/js/soft-nav.js` rebuilds the aside TOC with the Default UI heading selector and appends a nav-hidden parent crumb on soft navigation.
+* *Lockfile refresh:* resolved `@asciidoctor/core` 2.2.9 (`fast-glob` instead of deprecated `glob@7` and `inflight`).
+
+== 2026-09-15
+
+=== page-edit 0.2.4 component-home Source
+
+* Pin `@antora-supplemental/page-edit` to `v0.2.4` so Antora component start pages get the Source | View | Edit row.
+
+== 2026-09-10
+
+=== Facto stack, page-context, and robots.txt
+
+* Register Facto on the org playbook: indexify folder URLs, Lunr + search-chat, page-context, Kroki, site-nav-tree allowlist, nav-typology.
+* Pin `@antora-supplemental/page-context` to `v0.6.6` for lead byline and footer author spacing.
+* Antora `site.robots` emits `/robots.txt` with an absolute `Sitemap:` line for the production host.
+
+== 2026-07-31
+
+=== Rolling Valentus v2 pin and sticky footer
+
+* Subscribed the hub UI bundle to the rolling major line `releases/download/v2/ui-bundle.zip` (`snapshot: true`) after pinning Valentus `v2.0.2` (`2.0.2+antora.3`) for sticky-footer layout.
+
+== 2026-07-25
+
+=== Content-source dispatch rebuild and Valentus 2.0.0
+
+* Deploy workflow listens for `repository_dispatch` types `docs-source-updated` and `extension-updated`; added xref:site-rebuild.adoc[Site rebuild (v1/v2)].
+* Pinned UI bundle to Valentus `v2.0.0` (`2.0.0+antora.3`) and refit `site-org-brand.css` / `head-meta.hbs` for Valentus 2.x CSS variables.
+
+== 2026-07-24
+
+=== Valentus + org brand
+
+* Switched UI bundle from `antora-dark-mode` to link:https://github.com/antora-supplemental/valentus-theme[valentus-theme] (1.x line) with green org brand overlay (`site-org-brand.css`) and `img/logo.svg`.

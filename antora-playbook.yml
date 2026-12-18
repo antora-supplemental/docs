@@ -42,6 +42,9 @@ content:
     - url: https://github.com/antora-supplemental/link-registry.git
       branches: [main, master]
       start_path: docs
+    - url: https://github.com/antora-supplemental/changelog-aggregator.git
+      branches: [main, master]
+      start_path: docs
     - url: .
       branches: HEAD
       start_path: docs
@@ -76,8 +79,8 @@ antora:
         enabled: true
         filter: false
         # Forest allowlist - samples stay published but are not a sidebar root.
-        include: [home, antora-live, instruction-flow, registry, dprint-asciidoc, related-docs, link-registry]
-        order: [home, antora-live, instruction-flow, registry, dprint-asciidoc, related-docs, link-registry]
+        include: [home, antora-live, instruction-flow, registry, dprint-asciidoc, related-docs, link-registry, changelog-aggregator]
+        order: [home, antora-live, instruction-flow, registry, dprint-asciidoc, related-docs, link-registry, changelog-aggregator]
       softNavPageToc:
         injectScript: false
       pageContextAntora:

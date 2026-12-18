@@ -1,0 +1,285 @@
+satellites:
+  - repo: antora-supplemental/antora-build-action
+    title: Antora Build Action
+    url: https://github.com/antora-supplemental/antora-build-action
+    changelogUrl: https://github.com/antora-supplemental/antora-build-action/blob/main/CHANGELOG.md
+    docsRef: home:ROOT:antora-github-actions.adoc
+    section: CI & Actions
+    latestDate: "2026-10-06"
+    summary: v3.0.0 — Node 24 action majors, robots.txt sitemap, and dependency lockfile refresh
+
+  - repo: antora-supplemental/antora-dark-mode
+    title: Antora Dark Mode
+    url: https://github.com/antora-supplemental/antora-dark-mode
+    changelogUrl: https://github.com/antora-supplemental/antora-dark-mode/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:antora-dark-mode.adoc
+    section: Themes & UI
+    latestDate: "2026-10-25"
+    summary: v1.5.0 — Compatibility path forwarding to antora-ui-chassis light-dark-mode
+
+  - repo: antora-supplemental/antora-diagram-engines
+    title: Antora Diagram Engines
+    url: https://github.com/antora-supplemental/antora-diagram-engines
+    changelogUrl: https://github.com/antora-supplemental/antora-diagram-engines/blob/main/docs/modules/changelog/pages/index.adoc
+    docsRef: home:ROOT:diagram-engines.adoc
+    section: Diagrams
+    latestDate: "2026-10-26"
+    summary: mermaid-client 0.2.2 and diagram-lightbox 0.2.2
+
+  - repo: antora-supplemental/antora-glossary
+    title: Antora Glossary
+    url: https://github.com/antora-supplemental/antora-glossary
+    changelogUrl: https://github.com/antora-supplemental/antora-glossary/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-12-09"
+    summary: v0.3.0 — Inline term expansion, direct-link context, and glossary cross-links
+
+  - repo: antora-supplemental/antora-incremental
+    title: Antora Incremental
+    url: https://github.com/antora-supplemental/antora-incremental
+    changelogUrl: https://github.com/antora-supplemental/antora-incremental/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:live-docs.adoc
+    section: Build & Live
+    latestDate: "2026-09-10"
+    summary: Incremental manifest, dirty CLI, and partial reconvert hooks
+
+  - repo: antora-supplemental/antora-local-content-sources
+    title: Antora Local Content Sources
+    url: https://github.com/antora-supplemental/antora-local-content-sources
+    changelogUrl: https://github.com/antora-supplemental/antora-local-content-sources/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:antora-deployment.adoc
+    section: Extensions
+    latestDate: "2026-10-20"
+    summary: v0.2.12 — Desktop local/remote prompt and .antora-source-id discovery
+
+  - repo: antora-supplemental/antora-search-chat
+    title: Antora Search Chat
+    url: https://github.com/antora-supplemental/antora-search-chat
+    changelogUrl: https://github.com/antora-supplemental/antora-search-chat/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-12-16"
+    summary: v0.1.27 — Mobile nav drawer stacking below open navigation
+
+  - repo: antora-supplemental/antora-serve
+    title: Antora Serve
+    url: https://github.com/antora-supplemental/antora-serve
+    changelogUrl: https://github.com/antora-supplemental/antora-serve/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:live-docs.adoc
+    section: Build & Live
+    latestDate: "2026-09-10"
+    summary: Local preview server and Antora Live architecture pointer
+
+  - repo: antora-supplemental/antora-solidstart
+    title: Antora SolidStart
+    url: https://github.com/antora-supplemental/antora-solidstart
+    changelogUrl: https://github.com/antora-supplemental/antora-solidstart/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:proposals/antora-next-shell.adoc
+    section: Antora 4
+    latestDate: "2026-10-21"
+    summary: v0.1.0 — Antora 4 (proposed) SolidStart reader and split-artifact prototype
+
+  - repo: antora-supplemental/antora-unversioned-component-urls
+    title: Unversioned Component URLs
+    url: https://github.com/antora-supplemental/antora-unversioned-component-urls
+    changelogUrl: https://github.com/antora-supplemental/antora-unversioned-component-urls/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-08-20"
+    summary: v2.1.2 — Selector pages and shortCircuitSingle config handling
+
+  - repo: antora-supplemental/antorareg
+    title: antorareg
+    url: https://github.com/antora-supplemental/antorareg
+    changelogUrl: https://github.com/antora-supplemental/antorareg/blob/main/docs/modules/ROOT/pages/changelog.adoc
+    section: Registry CLI
+    latestDate: "2026-11-15"
+    summary: Registry CLI for Antora extensions and themes
+
+  - repo: antora-supplemental/architexture-theme
+    title: Architexture Theme
+    url: https://github.com/antora-supplemental/architexture-theme
+    changelogUrl: https://github.com/antora-supplemental/architexture-theme/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:theme-products.adoc
+    section: Themes & UI
+    latestDate: "2026-04-11"
+    summary: v0.1.0 — Deprecated theme release notes and diagram updates
+
+  - repo: antora-supplemental/article-zones
+    title: Article Zones
+    url: https://github.com/antora-supplemental/article-zones
+    changelogUrl: https://github.com/antora-supplemental/article-zones/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-10-21"
+    summary: v0.1.2 — Page TOC scan root contract on zoned articles
+
+  - repo: antora-supplemental/asciidoc-link-validator
+    title: AsciiDoc Link Validator
+    url: https://github.com/antora-supplemental/asciidoc-link-validator
+    changelogUrl: https://github.com/antora-supplemental/asciidoc-link-validator/blob/main/CHANGELOG.adoc
+    section: Diagnostics
+    latestDate: "2026-11-15"
+    summary: Link validation tooling for AsciiDoc repositories
+
+  - repo: antora-supplemental/asciidoctor-emoji-literals
+    title: Asciidoctor Emoji Literals
+    url: https://github.com/antora-supplemental/asciidoctor-emoji-literals
+    changelogUrl: https://github.com/antora-supplemental/asciidoctor-emoji-literals/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-10-09"
+    summary: v0.1.0 — Preprocessor rewriting literal Unicode emoji for asciidoctor-emoji
+
+  - repo: antora-supplemental/build-stack
+    title: Build Stack
+    url: https://github.com/antora-supplemental/build-stack
+    changelogUrl: https://github.com/antora-supplemental/build-stack/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-10-16"
+    summary: Footer extensions list limited to direct playbook imports
+
+  - repo: antora-supplemental/deep-link-contracts
+    title: Deep Link Contracts
+    url: https://github.com/antora-supplemental/deep-link-contracts
+    changelogUrl: https://github.com/antora-supplemental/deep-link-contracts/blob/main/CHANGELOG.adoc
+    section: Diagnostics
+    latestDate: "2026-09-27"
+    summary: v0.1.0 — Initial release
+
+  - repo: antora-supplemental/extension-lister
+    title: Extension Lister
+    url: https://github.com/antora-supplemental/extension-lister
+    changelogUrl: https://github.com/antora-supplemental/extension-lister/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-09-27"
+    summary: v0.1.0 — Registry metadata discovery for footer and grouped listings
+
+  - repo: antora-supplemental/link-validator
+    title: Link Validator
+    url: https://github.com/antora-supplemental/link-validator
+    changelogUrl: https://github.com/antora-supplemental/link-validator/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:notify-docs-hub-link-changes.adoc
+    section: Diagnostics
+    latestDate: "2026-11-15"
+    summary: Hub outbound link validator with surgical cache invalidation
+
+  - repo: antora-supplemental/linkinator
+    title: Linkinator
+    url: https://github.com/antora-supplemental/linkinator
+    changelogUrl: https://github.com/antora-supplemental/linkinator/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-11-23"
+    summary: v0.1.14 — Semantic role=archival support and archive provider exclusions
+
+  - repo: antora-supplemental/nav-drift
+    title: Nav Drift
+    url: https://github.com/antora-supplemental/nav-drift
+    changelogUrl: https://github.com/antora-supplemental/nav-drift/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:proposals/soft-nav-page-toc.adoc
+    section: Diagnostics
+    latestDate: "2026-11-15"
+    summary: "v0.1.5 — :hide-page: directive support for nav-hidden pages"
+
+  - repo: antora-supplemental/nav-typology
+    title: Nav Typology
+    url: https://github.com/antora-supplemental/nav-typology
+    changelogUrl: https://github.com/antora-supplemental/nav-typology/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-12-16"
+    summary: v0.1.13 — Horizontal nav-tree scroll compatibility
+
+  - repo: antora-supplemental/orphan-finder
+    title: Orphan Finder
+    url: https://github.com/antora-supplemental/orphan-finder
+    changelogUrl: https://github.com/antora-supplemental/orphan-finder/blob/main/CHANGELOG.adoc
+    section: Diagnostics
+    latestDate: "2026-09-27"
+    summary: v0.1.0 — Initial release
+
+  - repo: antora-supplemental/page-context
+    title: Page Context
+    url: https://github.com/antora-supplemental/page-context
+    changelogUrl: https://github.com/antora-supplemental/page-context/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-12-06"
+    summary: v0.8.0 — Relative keyword index links and HTML doctitle handling
+
+  - repo: antora-supplemental/page-edit
+    title: Page Edit
+    url: https://github.com/antora-supplemental/page-edit
+    changelogUrl: https://github.com/antora-supplemental/page-edit/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-10-21"
+    summary: v0.3.3 — Source line placement above page header on zoned articles
+
+  - repo: antora-supplemental/playbook-pin-auditor
+    title: Playbook Pin Auditor
+    url: https://github.com/antora-supplemental/playbook-pin-auditor
+    changelogUrl: https://github.com/antora-supplemental/playbook-pin-auditor/blob/main/CHANGELOG.adoc
+    section: Diagnostics
+    latestDate: "2026-09-27"
+    summary: v0.1.0 — Initial release
+
+  - repo: antora-supplemental/site-nav-tree
+    title: Site Nav Tree
+    url: https://github.com/antora-supplemental/site-nav-tree
+    changelogUrl: https://github.com/antora-supplemental/site-nav-tree/blob/main/CHANGELOG.adoc
+    section: Extensions
+    latestDate: "2026-12-12"
+    summary: v0.6.18 — Top nav horizontal scrollbar thumb proxy fix
+
+  - repo: antora-supplemental/skittles-theme
+    title: Skittles Theme
+    url: https://github.com/antora-supplemental/skittles-theme
+    changelogUrl: https://github.com/antora-supplemental/skittles-theme/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:theme-products.adoc
+    section: Themes & UI
+    latestDate: "2026-10-21"
+    summary: Theme guide and release notes
+
+  - repo: antora-supplemental/stale-page
+    title: Stale Page
+    url: https://github.com/antora-supplemental/stale-page
+    changelogUrl: https://github.com/antora-supplemental/stale-page/blob/main/CHANGELOG.adoc
+    section: Diagnostics
+    latestDate: "2026-09-27"
+    summary: v0.1.0 — Initial release
+
+  - repo: antora-supplemental/triage-ux-kit
+    title: Triage UX Kit
+    url: https://github.com/antora-supplemental/triage-ux-kit
+    changelogUrl: https://github.com/antora-supplemental/triage-ux-kit/blob/main/CHANGELOG.adoc
+    section: Diagnostics
+    latestDate: "2026-09-27"
+    summary: v0.1.0 — Initial release
+
+  - repo: antora-supplemental/valentus-theme
+    title: Valentus Theme
+    url: https://github.com/antora-supplemental/valentus-theme
+    changelogUrl: https://github.com/antora-supplemental/valentus-theme/blob/main/docs/modules/changelog/pages/index.adoc
+    docsRef: home:ROOT:theme-products.adoc
+    section: Themes & UI
+    latestDate: "2026-09-25"
+    summary: Rolling v4 UI bundle and Facto stack demo links
+
+  - repo: antora-supplemental/antora-supplemental.github.io
+    title: antora-supplemental.org
+    url: https://github.com/antora-supplemental/antora-supplemental.github.io
+    changelogUrl: https://github.com/antora-supplemental/antora-supplemental.github.io/blob/main/CHANGELOG.adoc
+    section: Org Site
+    latestDate: "2026-11-15"
+    summary: Organization landing site updates
+
+  - repo: antora-supplemental/.github
+    title: .github
+    url: https://github.com/antora-supplemental/.github
+    changelogUrl: https://github.com/antora-supplemental/.github/blob/main/CHANGELOG.adoc
+    docsRef: home:ROOT:org-github-config.adoc
+    section: Org Infra
+    latestDate: "2026-11-20"
+    summary: Org community health files and docs template pointer
+
+  - repo: antora-supplemental/agent-rules
+    title: agent-rules
+    url: https://github.com/antora-supplemental/agent-rules
+    changelogUrl: https://github.com/antora-supplemental/agent-rules/blob/main/CHANGELOG.adoc
+    section: Org Infra
+    latestDate: "2026-11-20"
+    summary: Org agent rules and docs template pointer

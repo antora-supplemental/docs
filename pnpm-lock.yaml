@@ -14,7 +14,7 @@ importers:
     devDependencies:
       '@antora-supplemental/facto-stack':
         specifier: github:antora-supplemental/facto-stack#v0.5
-        version: https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/2b957ec3805c5d9b90ad533360ec237500c46d82(@antora/site-generator@3.1.14)(@asciidoctor/core@2.2.9)
+        version: https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/813154f9af622ee05ac5e0cf1b672a96c45b2fa8(@antora/site-generator@3.1.14)(@asciidoctor/core@2.2.9)
       '@antora-supplemental/serve':
         specifier: file:../antora-serve
         version: file:../antora-serve(@antora/playbook-builder@3.1.14)(@antora/site-generator@3.1.14)(@antora/user-require-helper@3.0.0)
@@ -29,9 +29,9 @@ packages:
     version: 0.2.12
     engines: {node: '>=18'}
 
-  '@antora-supplemental/antora-search-chat@https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/20edd1408c1cbe958a54e59ccd4d7cb22914b8b2':
-    resolution: {tarball: https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/20edd1408c1cbe958a54e59ccd4d7cb22914b8b2}
-    version: 0.1.26
+  '@antora-supplemental/antora-search-chat@https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/0191859dec4fb22bea4f58787946fc7b9d31b88f':
+    resolution: {tarball: https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/0191859dec4fb22bea4f58787946fc7b9d31b88f}
+    version: 0.1.27
     engines: {node: '>=18'}
     peerDependencies:
       '@antora/lunr-extension': '>=1.0.0-alpha.12'
@@ -62,6 +62,16 @@ packages:
     engines: {node: '>=18'}
     peerDependencies:
       '@antora/site-generator': '>=3.1.0'
+
+  '@antora-supplemental/changelog-aggregator@https://codeload.github.com/antora-supplemental/changelog-aggregator/tar.gz/727e207a775f14e7c0e96750b430e3687323cb12':
+    resolution: {tarball: https://codeload.github.com/antora-supplemental/changelog-aggregator/tar.gz/727e207a775f14e7c0e96750b430e3687323cb12}
+    version: 0.1.2
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@antora/site-generator': '>=3.1.0'
+    peerDependenciesMeta:
+      '@antora/site-generator':
+        optional: true
 
   '@antora-supplemental/chassis-compose@https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/462e2838ade191a9698defa3fcd9f3f662d7e297#path:packages/chassis-compose':
     resolution: {path: packages/chassis-compose, tarball: https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/462e2838ade191a9698defa3fcd9f3f662d7e297}
@@ -114,9 +124,9 @@ packages:
       '@antora/site-generator':
         optional: true
 
-  '@antora-supplemental/facto-stack@https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/2b957ec3805c5d9b90ad533360ec237500c46d82':
-    resolution: {tarball: https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/2b957ec3805c5d9b90ad533360ec237500c46d82}
-    version: 0.5.15
+  '@antora-supplemental/facto-stack@https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/813154f9af622ee05ac5e0cf1b672a96c45b2fa8':
+    resolution: {tarball: https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/813154f9af622ee05ac5e0cf1b672a96c45b2fa8}
+    version: 0.5.18
     hasBin: true
 
   '@antora-supplemental/glossary@https://codeload.github.com/antora-supplemental/antora-glossary/tar.gz/f3e82be486994eeb3e732b8bbc73baab37713b5b':
@@ -195,9 +205,9 @@ packages:
       '@antora-supplemental/nav-typology': '>=0.1.0'
       '@antora/site-generator': '>=3.1.0'
 
-  '@antora-supplemental/nav-typology@https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/b8812b6b37d5202837616b34ce6e4f01dbc51156':
-    resolution: {tarball: https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/b8812b6b37d5202837616b34ce6e4f01dbc51156}
-    version: 0.1.12
+  '@antora-supplemental/nav-typology@https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/de0315849fcd1618f32114a484425f8ae4945b66':
+    resolution: {tarball: https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/de0315849fcd1618f32114a484425f8ae4945b66}
+    version: 0.1.13
     engines: {node: '>=18'}
     peerDependencies:
       '@antora/site-generator': '>=3.1.0'
@@ -791,8 +801,8 @@ packages:
     resolution: {integrity: sha512-g3/hpwfujK5a4oVbaefoJxezLzsDgLcNJeITvC6yrfwYeT9la+edCK42j5QpEQSQCZgTKapXvnQIdgZwvRaZug==}
     hasBin: true
 
-  playwright-core@1.66.0:
-    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -975,7 +985,7 @@ snapshots:
     dependencies:
       yaml: 2.9.1
 
-  '@antora-supplemental/antora-search-chat@https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/20edd1408c1cbe958a54e59ccd4d7cb22914b8b2(@antora/lunr-extension@1.0.0-alpha.13)':
+  '@antora-supplemental/antora-search-chat@https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/0191859dec4fb22bea4f58787946fc7b9d31b88f(@antora/lunr-extension@1.0.0-alpha.13)':
     dependencies:
       '@antora/lunr-extension': 1.0.0-alpha.13
 
@@ -996,6 +1006,12 @@ snapshots:
     dependencies:
       '@antora/site-generator': 3.1.14
 
+  '@antora-supplemental/changelog-aggregator@https://codeload.github.com/antora-supplemental/changelog-aggregator/tar.gz/727e207a775f14e7c0e96750b430e3687323cb12(@antora/site-generator@3.1.14)':
+    dependencies:
+      js-yaml: 4.3.3
+    optionalDependencies:
+      '@antora/site-generator': 3.1.14
+
   '@antora-supplemental/chassis-compose@https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/462e2838ade191a9698defa3fcd9f3f662d7e297#path:packages/chassis-compose(@antora/site-generator@3.1.14)':
     dependencies:
       '@antora-supplemental/soft-nav': https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/efea6d9accc843006a5e11423b547b0c26c58589#path:packages/soft-nav
@@ -1008,7 +1024,7 @@ snapshots:
   '@antora-supplemental/contrast-check@https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/59817cc2f02f591ba32585456b4e84a02d65c7b0#path:packages/contrast-check':
     dependencies:
       axe-core: 4.14.1
-      playwright-core: 1.66.0
+      playwright-core: 1.66.1
     optionalDependencies:
       json5: 2.2.3
       yaml: 2.9.1
@@ -1029,13 +1045,14 @@ snapshots:
     optionalDependencies:
       '@antora/site-generator': 3.1.14
 
-  '@antora-supplemental/facto-stack@https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/2b957ec3805c5d9b90ad533360ec237500c46d82(@antora/site-generator@3.1.14)(@asciidoctor/core@2.2.9)':
+  '@antora-supplemental/facto-stack@https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/813154f9af622ee05ac5e0cf1b672a96c45b2fa8(@antora/site-generator@3.1.14)(@asciidoctor/core@2.2.9)':
     dependencies:
       '@antora-supplemental/antora-local-content-sources': https://codeload.github.com/antora-supplemental/antora-local-content-sources/tar.gz/66a29aa524961b4038f31d37e1a37e8eb0970770
-      '@antora-supplemental/antora-search-chat': https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/20edd1408c1cbe958a54e59ccd4d7cb22914b8b2(@antora/lunr-extension@1.0.0-alpha.13)
+      '@antora-supplemental/antora-search-chat': https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/0191859dec4fb22bea4f58787946fc7b9d31b88f(@antora/lunr-extension@1.0.0-alpha.13)
       '@antora-supplemental/article-zones': https://codeload.github.com/antora-supplemental/article-zones/tar.gz/98739f9cac349b014eee96da0eef4d23cfa8709c(@antora/site-generator@3.1.14)
       '@antora-supplemental/asciidoctor-emoji-literals': https://codeload.github.com/antora-supplemental/asciidoctor-emoji-literals/tar.gz/8ea47bbd75ad2be87273e6b3bf45cc96ff92c1a4(@asciidoctor/core@2.2.9)(asciidoctor-emoji@0.5.0(@asciidoctor/core@2.2.9))
       '@antora-supplemental/build-stack': https://codeload.github.com/antora-supplemental/build-stack/tar.gz/8e71d388b76e1827915ce21f0a092800aac45358(@antora/site-generator@3.1.14)
+      '@antora-supplemental/changelog-aggregator': https://codeload.github.com/antora-supplemental/changelog-aggregator/tar.gz/727e207a775f14e7c0e96750b430e3687323cb12(@antora/site-generator@3.1.14)
       '@antora-supplemental/chassis-compose': https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/462e2838ade191a9698defa3fcd9f3f662d7e297#path:packages/chassis-compose(@antora/site-generator@3.1.14)
       '@antora-supplemental/contrast-check': https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/59817cc2f02f591ba32585456b4e84a02d65c7b0#path:packages/contrast-check
       '@antora-supplemental/deep-link-contracts': https://codeload.github.com/antora-supplemental/deep-link-contracts/tar.gz/1e44a79d2d17c9106dab9660da181039ae701ae6
@@ -1050,8 +1067,8 @@ snapshots:
       '@antora-supplemental/linkinator': https://codeload.github.com/antora-supplemental/linkinator/tar.gz/38d169f37935bbabb3a1b6965a611ddb2bb48c18(@antora/site-generator@3.1.14)
       '@antora-supplemental/mermaid-client': https://codeload.github.com/antora-supplemental/antora-diagram-engines/tar.gz/ada000d1e93ca9c25559fffd0116a12558e1f1b8#path:packages/mermaid-client(@antora/site-generator@3.1.14)
       '@antora-supplemental/nav-drift': https://codeload.github.com/antora-supplemental/nav-drift/tar.gz/2e32b6fc7a859d9e124dec100816fa6304c1f5b6
-      '@antora-supplemental/nav-typology': https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/b8812b6b37d5202837616b34ce6e4f01dbc51156(@antora/site-generator@3.1.14)
-      '@antora-supplemental/nav-typology-diataxis': https://codeload.github.com/antora-supplemental/nav-typology-diataxis/tar.gz/5c4f5c7e7d08a0808db0c1e09b2038e9a200c951(@antora-supplemental/nav-typology@https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/b8812b6b37d5202837616b34ce6e4f01dbc51156(@antora/site-generator@3.1.14))(@antora/site-generator@3.1.14)
+      '@antora-supplemental/nav-typology': https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/de0315849fcd1618f32114a484425f8ae4945b66(@antora/site-generator@3.1.14)
+      '@antora-supplemental/nav-typology-diataxis': https://codeload.github.com/antora-supplemental/nav-typology-diataxis/tar.gz/5c4f5c7e7d08a0808db0c1e09b2038e9a200c951(@antora-supplemental/nav-typology@https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/de0315849fcd1618f32114a484425f8ae4945b66(@antora/site-generator@3.1.14))(@antora/site-generator@3.1.14)
       '@antora-supplemental/orphan-finder': https://codeload.github.com/antora-supplemental/orphan-finder/tar.gz/c75c5fd23f44724a59cc008b45e38e169be21f42(@antora/site-generator@3.1.14)
       '@antora-supplemental/page-context': https://codeload.github.com/antora-supplemental/page-context/tar.gz/4171e69ee0f0acbba16b3da97161152c3bad5f99(@antora/site-generator@3.1.14)
       '@antora-supplemental/page-edit': https://codeload.github.com/antora-supplemental/page-edit/tar.gz/95824e728723a13d5393cdefd180d26c08bc0c31(@antora/site-generator@3.1.14)
@@ -1113,12 +1130,12 @@ snapshots:
     dependencies:
       '@antora-supplemental/triage-ux-kit': https://codeload.github.com/antora-supplemental/triage-ux-kit/tar.gz/4b7888d2f18048e68e1176c9aca4abf7aa4bac40
 
-  '@antora-supplemental/nav-typology-diataxis@https://codeload.github.com/antora-supplemental/nav-typology-diataxis/tar.gz/5c4f5c7e7d08a0808db0c1e09b2038e9a200c951(@antora-supplemental/nav-typology@https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/b8812b6b37d5202837616b34ce6e4f01dbc51156(@antora/site-generator@3.1.14))(@antora/site-generator@3.1.14)':
+  '@antora-supplemental/nav-typology-diataxis@https://codeload.github.com/antora-supplemental/nav-typology-diataxis/tar.gz/5c4f5c7e7d08a0808db0c1e09b2038e9a200c951(@antora-supplemental/nav-typology@https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/de0315849fcd1618f32114a484425f8ae4945b66(@antora/site-generator@3.1.14))(@antora/site-generator@3.1.14)':
     dependencies:
-      '@antora-supplemental/nav-typology': https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/b8812b6b37d5202837616b34ce6e4f01dbc51156(@antora/site-generator@3.1.14)
+      '@antora-supplemental/nav-typology': https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/de0315849fcd1618f32114a484425f8ae4945b66(@antora/site-generator@3.1.14)
       '@antora/site-generator': 3.1.14
 
-  '@antora-supplemental/nav-typology@https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/b8812b6b37d5202837616b34ce6e4f01dbc51156(@antora/site-generator@3.1.14)':
+  '@antora-supplemental/nav-typology@https://codeload.github.com/antora-supplemental/nav-typology/tar.gz/de0315849fcd1618f32114a484425f8ae4945b66(@antora/site-generator@3.1.14)':
     dependencies:
       '@antora/site-generator': 3.1.14
 
@@ -1734,7 +1751,7 @@ snapshots:
       sonic-boom: 4.0.1
       thread-stream: 3.1.0
 
-  playwright-core@1.66.0: {}
+  playwright-core@1.66.1: {}
 
   possible-typed-array-names@1.1.0: {}
 

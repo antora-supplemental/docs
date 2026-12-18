@@ -19,3 +19,5 @@
 * xref:org-github-config.adoc[Org GitHub config]
 * xref:diagram-engines.adoc[Diagram engines]
 * xref:changelog.adoc[Changelog]
+** xref:changelog/org.adoc[Org-wide]
+** xref:changelog/site.adoc[Docs site]

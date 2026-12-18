@@ -1,0 +1,78 @@
+= Org-Wide Changelog
+:navtitle: Org-wide
+:changelog-scope: org
+:toclevels: 3
+:description: Organization-wide policies, shared GitHub apps, and cross-project milestones for Antora Supplemental.
+
+See also: xref:changelog.adoc[Combined Changelog].
+
+== 2026-12-12
+
+=== Private Site Login and self-service registration
+
+* *Any static site.* xref:how-to/antora-docs-login-app.adoc[Private site sign-in with GitHub] now covers any private static site (an Antora docs hub is one example). The default path is to install the shared app and register the site at https://login.devcentr.org/register[login.devcentr.org/register^], which checks the registrant live with GitHub, shows a self-describing client id and secret once, and stores nothing. The page explains what the service keeps (only redeemed sign-in code ids, five minutes each).
+* *Manifest naming.* The self-host manifest and setup page now name the app `<Org> Private Site Login` (name label up to 15 characters) with a description for any private static site. The shared app is being renamed from Private Docs Login to Private Site Login.
+* *Broker design implemented.* xref:proposals/shared-docs-login-broker.adoc[Shared site login broker] is marked implemented, with an as-built section on credentials, registration, sealed state and what was not built.
+
+=== Automatic hub redeploys on extension releases
+
+* *New page.* xref:automatic-hub-redeploys.adoc[Automatic hub redeploys on extension releases] explains how a facto-stack or Valentus release signals every consumer hub to rebuild and redeploy: the producer `notify-hubs` job, the reusable `docs-hub-extension-dispatch.yml` in `antora-supplemental/.github`, the hub listener types, the lock refresh on `extension-updated` and the lockfile commit-back, the required `DOCS_DISPATCH_TOKEN`, and how a third-party hub opts in.
+* *Older notify workflows.* The page now explains the older `notify-docs-hub-extension.yml` workflows: their `release: published` trigger does not fire for releases created with `GITHUB_TOKEN`, and their push trigger can cause one extra early rebuild of `antora-supplemental/docs`.
+
+=== Antora CI Reader app
+
+* *Setup page and manifest.* The hub serves https://docs.antora-supplemental.org/_/ci-reader/setup.html[a setup page^] and a https://docs.antora-supplemental.org/_/ci-reader/ci-reader-manifest.json[GitHub App manifest^] (`supplemental-ui/ci-reader/`). An organization owner types the org name; the page posts the manifest (contents read, metadata read, no webhook, private) to GitHub, then shows the one-time code and the exact `gh api -X POST /app-manifests/<code>/conversions` command to finish, with commands that pipe the private key into organization secrets without echoing it.
+* *How-to.* New page xref:how-to/ci-reader-app.adoc[Antora CI Reader app] covers why an app beats a personal access token, why each organization creates its own app (private-key custody), selected-repository secret visibility, installing on selected repositories, and a workflow using `actions/create-github-app-token@v3` with `owner` and `repositories`, passed to Antora as `GIT_CREDENTIALS` or to git through a credential helper.
+* *App only, no token fallback.* The xref:how-to/ci-reader-app.adoc[Antora CI Reader app] how-to adds "How the app's access reaches your build": the organization secrets go to `actions/create-github-app-token`, which outputs a one-hour token string that the build puts in `GIT_CREDENTIALS`. The section that kept a personal access token as a fallback is now a short note that says to rely on the app only.
+
+=== Antora Docs Login app
+
+* *Self-host manifest and setup page.* The hub serves https://docs.antora-supplemental.org/_/login-app/setup.html[a setup page^] and a https://docs.antora-supplemental.org/_/login-app/login-app-manifest.json[GitHub App manifest^] (`supplemental-ui/login-app/`) that creates a private GitHub App named `<Org> Antora Docs Login` (organization members read, email addresses read, no webhook, no events, callback `<service>/github/callback`). The page converts the one-time code and pipes the app id, client id and client secret into `wrangler secret put` without echoing them.
+* *Logo.* A 512 by 512 PNG (`antora-docs-login-logo-512.png`) and its SVG source, from the Antora Supplemental mark, for the manual logo upload that a manifest cannot do.
+* *How-to.* New page xref:how-to/antora-docs-login-app.adoc[Private docs sign-in with GitHub] covers two paths (install the shared Private Docs Login app, or host your own), why the GitHub client secret cannot be shared, the naming and branding convention, what each path keeps, and migrating from the Cloudflare Access GitHub (OAuth) login. The Private docs login page links to it.
+* *Proposal.* xref:proposals/shared-docs-login-broker.adoc[Shared docs login broker] lists what stops the shared service from being self-service today and designs self-describing client credentials, a signed pass format and key rotation.
+
+== Unreleased
+
+* *Private docs login.* How-to for Antora Private Docs Login: one OpenID Connect issuer (`dev-centr/private-docs-login`), a GitHub App install, and a GitLab group opt-in. Cloudflare Access is one generic OIDC client.
+* *Antora next shell proposal.* xref:proposals/antora-next-shell.adoc[Antora next shell proposal] — Pattern C split artifact, SolidStart reader, asciidoctor-d via IPC/CLI, parallel semver, upstream contribution not fork; working name **antora-solidstart** (https://github.com/antora-supplemental/antora-solidstart[repo^]).
+* *Foundational chassis stack.* xref:foundational-stack.adoc[Foundational chassis stack] — documents `chassis-compose`, `soft-nav-context`, and minimal Default UI example.
+* *Diagram engines.* xref:diagram-engines.adoc[Diagram engines] — supported Option A (Kroki/Themed SVG bake), Option B (client Mermaid), hybrid `[.mermaid-client]` how-to, and `diagram-lightbox` enable steps.
+* *Hub GitHub topics.* xref:hub-github-topics.adoc[Hub GitHub topics] — provider rule: hubs on facto-stack carry topic `facto-stack` only (playbook repos tag direct dependencies only).
+* *Hub link-cache invalidation.* Reusable dispatch `antora-supplemental/.github/.github/workflows/docs-hub-link-cache-invalidate-dispatch.yml` and how-to xref:notify-docs-hub-link-changes.adoc[Notify the docs hub of link changes].
+
+== 2026-10-16
+
+=== SoftNav page TOC proposal
+
+* Add xref:proposals/soft-nav-page-toc.adoc[SoftNav page TOC and nav-hidden pages] under xref:proposals/index.adoc[Proposals] — upstream ask for Default UI TOC rebuild + nav-hidden routable pages; Zulip link target for https://antora.zulipchat.com/[Antora Zulip^].
+
+== 2026-09-25
+
+=== Cite facto-stack and antora-diagram-engines
+
+* Related link: `antora-facto` renamed to https://github.com/antora-supplemental/facto-stack[facto-stack].
+* Point `diagram-engines.adoc` at link:https://github.com/antora-supplemental/antora-diagram-engines[antora-diagram-engines] packages (`mermaid-client`, `diagram-lightbox`, optional bundle).
+
+== 2026-09-10
+
+=== Antora Live design filing
+
+* Add xref:live-docs.adoc[Live docs] — canonical short architecture page for DB-backed concurrent authoring (link from PRs).
+* Wire `antora-live` content source into hub playbooks; nav entry **Live docs**; cross-link from xref:site-rebuild.adoc[Site rebuild].
+
+== 2026-07-31
+
+=== antora-supplemental.org domain map
+
+* `site.url` → `https://docs.antora-supplemental.org`; `site_home_url` → apex `https://antora-supplemental.org/`.
+* Deploy writes `CNAME` (`docs.antora-supplemental.org`) into the Pages artifact.
+* Registry / themes discovery points at `registry.antora-supplemental.org` (standalone themes gallery archived).
+
+== 2026-07-30
+
+=== Org config and theme product roles
+
+* Add xref:theme-products.adoc[Theme products] — product map for `valentus-theme`, `antora-dark-mode`, and retired `antora-dark-theme`.
+* Add xref:org-github-config.adoc[Org GitHub config] — `.github` vs `.github-private`, retired personal private bootstrap, `antora-dark-theme` successor pointers, org rename history (folds `ORG_RENAME.adoc`).
+* Cross-link private workflow templates from xref:antora-github-actions.adoc[Antora on GitHub]; expand component list on the portal index.
