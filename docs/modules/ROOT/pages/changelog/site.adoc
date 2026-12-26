@@ -6,6 +6,12 @@
 
 See also: xref:changelog.adoc[Combined Changelog].
 
+== 2026-12-25
+
+=== Hive root examples use CODE_ROOT
+
+* The local content deployment page now describes hive clones under `%CODE_ROOT%/github.com/`.
+
 == 2026-12-18
 
 === 4-scope changelog layout and Facto v0.5.18
