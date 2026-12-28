@@ -86,6 +86,10 @@ antora:
       pageContextAntora:
         component: home
         path: keywords
+    - require: "@antora-supplemental/wiki-bridge"
+      wikiUrl: https://wiki.antora-supplemental.org
+      wikiTitle: Antora Supplemental Wiki
+      wikiLabel: Wiki
 
 asciidoc:
   attributes:

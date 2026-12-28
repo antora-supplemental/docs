@@ -2,98 +2,11 @@
 :page-aliases: docs::hub-github-topics.adoc
 :navtitle: Hub GitHub topics
 :description: Tag hub playbook repos with the provider they depend on (facto-stack) — not the extensions, theme bundle, or maint tools the pack already supplies.
+:page-status: moved-to-wiki
+:page-last-edited: 2026-12-28
 
-Antora docs **hub** repositories (playbooks that publish a site) use GitHub **repository topics** so maintainers can find consumers after a release (`gh search repos --topic facto-stack`).
+wiki-callout::Reference:Hub_GitHub_Topics[title="Moved to Antora Supplemental Wiki",text="This living reference page now lives on Antora Supplemental Wiki for rapid hand-edits, sticky sortable tables, and agent updates."]
 
-*Provider rule:* a hub tags the **provider** it declares. When that provider is a compose pack, the pack owns its members, so the hub carries the pack topic only.
+Tag hub playbook repos with the provider they depend on (facto-stack) — not the extensions, theme bundle, or maint tools the pack already supplies.
 
-== Provider rule
-
-`@antora-supplemental/facto-stack` is the provider for the standard hub stack. Declare the pack plus `antora` in `package.json` and tag the repo `facto-stack`.
-
-[cols="1,2",options="header"]
-|===
-| Provided by facto-stack (do not pin or tag in the hub)
-| Why
-
-| Extensions: incremental, page-context, site-nav-tree, soft-nav-page-toc, nav-typology(+diataxis), link-validator, linkinator, page-edit, antora-search-chat, build-stack, extension-lister, orphan-finder, unversioned-component-urls, Lunr
-| Pack `dependencies`; the pack registers them and merges AsciiDoc extensions and attributes into the playbook. Bumping the pack bumps them.
-
-| Maint CLIs: orphan-finder, nav-drift, stale-page, playbook-pin-auditor, deep-link-contracts
-| Run as `facto-maint <tool> …` (the pack's `bin`). No extra `package.json` pins.
-
-| Valentus UI bundle
-| The playbook still names `ui.bundle.url`, but the pack is its paired theme. The bundle is a rolling `v2` release asset with no pin to bump, so there is nothing to fan out to.
-|===
-
-*Valentus is not an npm dependency of the pack.* `facto-stack` does not set `ui.bundle.url`; the hub playbook does. Treat the bundle as the pack's paired theme, not a member extension.
-
-== What a hub still owns
-
-* **`supplemental-ui` copies.** Antora does not merge extension UI automatically. The hub keeps its own copies of partials, helpers, CSS, and `soft-nav.js`. They are hub-owned files, not a dependency pin. Re-sync them from the member repos when a member changes its `ui/` files.
-* **Non-pack extensions** the hub genuinely needs (for example a local `./lib/*.js`). Those are direct and may carry their own topic.
-* **Playbook config:** `siteNavTree.include`, `lunr`, `softNavPageToc`, `pageContextAntora`, …
-
-== Topics to apply
-
-[cols="2,2",options="header"]
-|===
-| Hub shape
-| Topics
-
-| Hub uses facto-stack (the standard case)
-| `facto-stack` only. Add `antora-docs` only if the repo is deliberately listed in a gallery.
-
-| Hub uses Valentus but no compose pack
-| `valentus-theme`, plus any extension it directly `require`s.
-
-| Hub with a separate, non-pack reason to pin a member (rare)
-| `facto-stack` plus that member — and say why in the hub changelog.
-|===
-
-*Rule of thumb:* if facto-stack supplies it, do not tag it. The topic search for a member (`topic:page-context`) should list real direct consumers, not every hub that happens to run the pack.
-
-== How to decide (checklist)
-
-. List playbook `antora.extensions`. If the only Antora entry is the pack (plus local files), the hub is `facto-stack`.
-. List hub `package.json` deps. Drop members the pack already pulls; keep only `facto-stack`, `antora`, local tooling, and non-pack extensions.
-. Check the UI bundle. With the pack, no `valentus-theme` topic. Without the pack, tag the theme.
-. Replace the repo's topics (see below).
-
-Example — DevCentr hub (`dev-centr/docs`): topics `facto-stack` only.
-
-== Replace the topics
-
-Use the full intended list. `PUT /repos/\{owner\}/\{repo\}/topics` replaces every topic, so list any non-provider topics you want to keep.
-
-[source,powershell]
-----
-$body = @{ names = @('facto-stack') } | ConvertTo-Json -Compress
-$body | gh api -X PUT repos/dev-centr/docs/topics --input -
-----
-
-Before overwriting, read the current set with `gh api repos/dev-centr/docs/topics --jq .names` and decide what else to keep.
-
-== soft-nav-page-toc vs `soft-nav.js`
-
-Two things share the "soft nav" name:
-
-* `@antora-supplemental/soft-nav-page-toc` is a **build-time Antora extension** (pack member). It adds compose-time nav-hidden meta and breadcrumbs and can inject a small script that rebuilds the right-hand page TOC after a SoftNav swap.
-* `supplemental-ui/js/soft-nav.js` is the **in-browser SoftNav script** copied from link:https://github.com/antora-supplemental/antora-ui-chassis/tree/main/packages/soft-nav[antora-ui-chassis]. It does the actual content swap on link clicks. Hub copies already rebuild the aside TOC, so hubs set `softNavPageToc: { injectScript: false }`.
-
-The extension is a package you get through the pack; `soft-nav.js` is a file the hub owns. Neither replaces the other.
-
-Capability/gallery topics (`antora-theme`, `antora-docs`, …) stay separate; see xref:theme-products.adoc#github-topic-strings-gallery--dependents[Theme products — GitHub topics].
-
-== After wiring or removing a direct dep
-
-. Update the topics on the playbook repository.
-. Note the change in the hub changelog when retagging is part of a deliberate stack change.
-
-Skills: `antora-extension-consumers` (topics + pins) and `update-consumers` (recursive bump). Registry: link:https://github.com/antora-supplemental/antora-extensions-registry/blob/main/docs/modules/ROOT/pages/contributing.adoc#product-dependency-topics[Product dependency topics^].
-
-== See also
-
-* xref:theme-products.adoc[Theme products]
-* xref:notify-docs-hub-link-changes.adoc[Hub link-cache invalidation]
-* link:https://github.com/antora-supplemental/facto-stack[facto-stack] — compose pack for hub profiles
+Open and edit directly: wiki:Reference:Hub_GitHub_Topics[Hub GitHub topics].

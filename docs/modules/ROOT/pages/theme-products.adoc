@@ -2,66 +2,14 @@
 :page-aliases: docs::theme-products.adoc
 :navtitle: Theme products
 :description: Roles of valentus-theme, antora-dark-mode, and the retired antora-dark-theme name.
+:page-status: moved-to-wiki
+:page-last-edited: 2026-12-28
 
-How the organization splits doc-site chrome and dark mode across repositories.
+wiki-callout::Reference:Theme_Products_and_Legacy_Names[title="Moved to Antora Supplemental Wiki",text="This living reference page now lives on Antora Supplemental Wiki for rapid hand-edits, sticky sortable tables, and agent updates."]
 
-== Product map
+Roles of valentus-theme, antora-dark-mode, and the retired antora-dark-theme name.
 
-[cols="2,3,2", options="header"]
-|===
-| Product | Role | Install shape
+Open and edit directly: wiki:Reference:Theme_Products_and_Legacy_Names[Theme & dark-mode products and legacy names].
 
-| link:https://github.com/antora-supplemental/valentus-theme[`valentus-theme`^]
-| Composed doc-site chrome (mast, header, layout, VCS icons) **with bundled dark mode**
-| Release `ui-bundle.zip` as `ui.bundle` (usual full-stack install)
-
-| link:https://github.com/antora-supplemental/antora-dark-mode[`antora-dark-mode`^]
-| Dark mode *only* — toggle, FOUC prevention, CSS overlay
-| `supplemental_files` or ui-module on *another* theme / Default UI; optional convenience zip for Default UI alone
-
-| `antora-dark-theme` (retired)
-| Former monolithic package (chrome + dark in one name)
-| **Do not use.** Migrate to Valentus (full) or `antora-dark-mode` (overlay)
-|===
-
-== Choose quickly
-
-* Need sticky header, breadcrumb mast, and dark toggle together → **valentus-theme**
-* Already happy with Default UI (or another theme) and only want a dark toggle → **antora-dark-mode**
-* Still pinning `antora-dark-theme` URLs or a personal fork of that name → migrate (see below)
-
-Do **not** put Valentus in `ui.bundle` *and* also layer `antora-dark-mode` on top — Valentus already includes dark mode.
-
-== Demo content (fixtures)
-
-Valentus **body** fixtures for theme and stack demos live in link:https://github.com/antora-supplemental/demo-data[`demo-data`^] (`demo-pages`), composed via git `content.sources` — not copied into each theme/extension repo.
-Catalog: xref:proposals/demo-data-catalog.adoc[Demo data catalog].
-Tutorial: xref:tutorials/build-a-composable-antora-demo.adoc[Build a composable Antora demo].
-
-On Valentus and Facto stack demo sites, fixtures publish under the shared `demo-pages` component from link:https://github.com/antora-supplemental/demo-data[`demo-data`^] (path shape `{site-url}/demo-pages/…` after indexify).
-
-== Canonical docs
-
-* Valentus (guide + composed fixtures): link:https://antora-supplemental.github.io/valentus-theme/[GitHub Pages^]
-* Dark mode overlay: link:https://antora-supplemental.github.io/antora-dark-mode/[GitHub Pages^] · hub stub xref:antora-dark-mode.adoc[Antora Dark Mode]
-* Migration from the old name: xref:antora-dark-mode.adoc#legacy-names-and-migration[Legacy names & migration]
-
-[[github-topic-strings-gallery--dependents]]
-== GitHub topic strings (gallery + dependents)
-
-The theme gallery uses prescribed *capability* topics such as `antora-theme`, `antora-dark-theme`, and `antora-dark-mode` for appearance filters.
-Those topic strings describe capability (full theme vs slipstream overlay) — they are **not** the retired npm package name.
-
-Separately, every site that *depends on* a named theme must add that theme’s **product topic** (exact GitHub repository name) so dependents stay rediscoverable:
-
-* Valentus consumers that do *not* use a compose pack → topic `valentus-theme` (`gh search repos --topic valentus-theme`); hubs on `facto-stack` tag the pack only
-* Dark-mode overlay consumers → topic `antora-dark-mode` when appropriate
-
-**Provider rule:** a playbook repo tags the provider it declares. Hubs on `@antora-supplemental/facto-stack` carry `facto-stack` only — not the Valentus bundle, and not pack members such as `page-context`, `site-nav-tree`, `soft-nav-page-toc`, or `linkinator`. Full checklist: xref:hub-github-topics.adoc[Hub GitHub topics].
-
-See the extensions-registry contributing guide (*Product dependency topics*) and the Valentus guide on GitHub Topics.
-
-== See also
-
-* xref:org-github-config.adoc[Org GitHub config]
-* xref:antora-dark-mode.adoc[Antora Dark Mode] (portal stub)
+[#github-topic-strings-gallery--dependents]
+_Section anchors preserved above for external deep links; see the full headings on wiki:Reference:Theme_Products_and_Legacy_Names[Theme & dark-mode products and legacy names]._

@@ -6,6 +6,7 @@ This site aggregates documentation for projects in the antora-supplemental organ
 It uses the link:https://github.com/antora-supplemental/valentus-theme[Valentus] rolling `v3` UI bundle with a green org brand overlay so the hub matches https://antora-supplemental.org/[antora-supplemental.org^].
 
 Start with xref:theme-products.adoc[Theme products] for how `valentus-theme`, `antora-dark-mode`, and the retired `antora-dark-theme` name relate.
+Living reference catalogs and product matrices are hosted on the companion wiki:Main_Page[Antora Supplemental Wiki] (`https://wiki.antora-supplemental.org`); the corresponding pages here remain live as `wiki-callout::` bridge pointers.
 Canonical dark-mode overlay docs (install, demo): link:https://antora-supplemental.github.io/antora-dark-mode/[antora-supplemental.github.io/antora-dark-mode^] (portal stub: xref:antora-dark-mode.adoc[Antora Dark Mode]).
 
 == Components
