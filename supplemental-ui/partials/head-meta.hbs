@@ -16,7 +16,6 @@ document.documentElement.classList.add('valentus-fouc-pending')
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="{{{uiRootPath}}}/css/site-doc-layout.css">
 <link rel="stylesheet" href="{{{uiRootPath}}}/css/site-visual.css">
-<link rel="stylesheet" href="{{{uiRootPath}}}/css/site-read-width.css">
 <link rel="stylesheet" href="{{{uiRootPath}}}/css/site-font-size.css">
 <link rel="stylesheet" href="{{{uiRootPath}}}/css/site-math.css">
 {{!-- site-nav-tree companion CSS (overview-label, mobile-drawer, filter) injected at build via extension uiLoaded --}}
@@ -47,18 +46,16 @@ document.documentElement.classList.add('valentus-fouc-pending')
   if (isDark()) document.documentElement.classList.add('dark-theme')
 })()
 </script>
-{{!-- read-width FOUC (same as Valentus 2.x / ui-modules read-width) --}}
+{{!-- nav-splitter width FOUC --}}
 <script>
 (function () {
   try {
-    var w = localStorage.getItem('valentus-read-width')
-    document.documentElement.setAttribute(
-      'data-valentus-read-width',
-      w === 'narrow' || w === 'comfortable' || w === 'wide' ? w : 'comfortable'
-    )
-  } catch (e) {
-    document.documentElement.setAttribute('data-valentus-read-width', 'comfortable')
-  }
+    var raw = localStorage.getItem('valentus-nav-width')
+    var px = raw ? parseInt(raw, 10) : NaN
+    if (isFinite(px) && px >= 180 && px <= 520) {
+      document.documentElement.style.setProperty('--valentus-nav-width', px + 'px')
+    }
+  } catch (e) {}
 })()
 </script>
 {{!-- font-size FOUC (same as ui-modules/packages/font-size/ui/js/valentus-font-size-fouc.js) --}}
