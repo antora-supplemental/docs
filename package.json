@@ -16,7 +16,7 @@
   "devDependencies": {
     "@antora-supplemental/facto-stack": "github:antora-supplemental/facto-stack#v0.5",
     "@antora-supplemental/serve": "file:../antora-serve",
-    "@antora-supplemental/wiki-bridge": "github:antora-supplemental/antora-wiki#wiki-bridge-v0.3.0&path:packages/antora-wiki-extension",
+    "@antora-supplemental/wiki-bridge": "github:antora-supplemental/antora-wiki#wiki-bridge-v0.4.0&path:packages/antora-wiki-extension",
     "antora": "^3.2.3"
   }
 }

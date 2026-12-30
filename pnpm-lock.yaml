@@ -19,8 +19,8 @@ importers:
         specifier: file:../antora-serve
         version: file:../antora-serve(@antora/playbook-builder@3.2.3)(@antora/site-generator@3.2.3)(@antora/user-require-helper@3.0.0)
       '@antora-supplemental/wiki-bridge':
-        specifier: github:antora-supplemental/antora-wiki#wiki-bridge-v0.3.0&path:packages/antora-wiki-extension
-        version: https://codeload.github.com/antora-supplemental/antora-wiki/tar.gz/99ea3f639cabd689d399a721472519db043a9f3b#path:packages/antora-wiki-extension
+        specifier: github:antora-supplemental/antora-wiki#wiki-bridge-v0.4.0&path:packages/antora-wiki-extension
+        version: https://codeload.github.com/antora-supplemental/antora-wiki/tar.gz/1df41040d0df22cba808927f72df354001bb22da#path:packages/antora-wiki-extension
       antora:
         specifier: ^3.2.3
         version: 3.2.3
@@ -315,9 +315,9 @@ packages:
     peerDependencies:
       '@antora/site-generator': '>=3.1.0'
 
-  '@antora-supplemental/wiki-bridge@https://codeload.github.com/antora-supplemental/antora-wiki/tar.gz/99ea3f639cabd689d399a721472519db043a9f3b#path:packages/antora-wiki-extension':
-    resolution: {path: packages/antora-wiki-extension, tarball: https://codeload.github.com/antora-supplemental/antora-wiki/tar.gz/99ea3f639cabd689d399a721472519db043a9f3b}
-    version: 0.3.0
+  '@antora-supplemental/wiki-bridge@https://codeload.github.com/antora-supplemental/antora-wiki/tar.gz/1df41040d0df22cba808927f72df354001bb22da#path:packages/antora-wiki-extension':
+    resolution: {path: packages/antora-wiki-extension, tarball: https://codeload.github.com/antora-supplemental/antora-wiki/tar.gz/1df41040d0df22cba808927f72df354001bb22da}
+    version: 0.4.0
     engines: {antora: ^3.1.0, node: '>=20'}
 
   '@antora/asciidoc-loader@3.2.3':
@@ -1158,7 +1158,7 @@ snapshots:
     dependencies:
       '@antora/site-generator': 3.2.3
 
-  '@antora-supplemental/wiki-bridge@https://codeload.github.com/antora-supplemental/antora-wiki/tar.gz/99ea3f639cabd689d399a721472519db043a9f3b#path:packages/antora-wiki-extension': {}
+  '@antora-supplemental/wiki-bridge@https://codeload.github.com/antora-supplemental/antora-wiki/tar.gz/1df41040d0df22cba808927f72df354001bb22da#path:packages/antora-wiki-extension': {}
 
   '@antora/asciidoc-loader@3.2.3':
     dependencies:
