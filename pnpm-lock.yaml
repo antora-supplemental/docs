@@ -14,7 +14,7 @@ importers:
     devDependencies:
       '@antora-supplemental/facto-stack':
         specifier: github:antora-supplemental/facto-stack#v0.5
-        version: https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/8bba269ca93c3d980819070a5fdc16786a14bfe4(@antora/site-generator@3.2.3)(@asciidoctor/core@2.2.9)
+        version: https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/15c65e0f117759abe2d0bd6824e76e28f0107410(@antora/site-generator@3.2.3)(@asciidoctor/core@2.2.9)
       '@antora-supplemental/serve':
         specifier: file:../antora-serve
         version: file:../antora-serve(@antora/playbook-builder@3.2.3)(@antora/site-generator@3.2.3)(@antora/user-require-helper@3.0.0)
@@ -127,9 +127,9 @@ packages:
       '@antora/site-generator':
         optional: true
 
-  '@antora-supplemental/facto-stack@https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/8bba269ca93c3d980819070a5fdc16786a14bfe4':
-    resolution: {tarball: https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/8bba269ca93c3d980819070a5fdc16786a14bfe4}
-    version: 0.5.19
+  '@antora-supplemental/facto-stack@https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/15c65e0f117759abe2d0bd6824e76e28f0107410':
+    resolution: {tarball: https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/15c65e0f117759abe2d0bd6824e76e28f0107410}
+    version: 0.5.20
     hasBin: true
 
   '@antora-supplemental/glossary@https://codeload.github.com/antora-supplemental/antora-glossary/tar.gz/f3e82be486994eeb3e732b8bbc73baab37713b5b':
@@ -149,9 +149,9 @@ packages:
     resolution: {directory: ../asciidoc-interactive, type: directory}
     engines: {node: '>=18'}
 
-  '@antora-supplemental/light-dark-mode@https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/57cf0475f11cfcf474756086846110a18002fe02#path:packages/light-dark-mode':
-    resolution: {path: packages/light-dark-mode, tarball: https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/57cf0475f11cfcf474756086846110a18002fe02}
-    version: 0.1.5
+  '@antora-supplemental/light-dark-mode@https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/c41766494243e2322e5b1db8c98e0dbde32b2d0e#path:packages/light-dark-mode':
+    resolution: {path: packages/light-dark-mode, tarball: https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/c41766494243e2322e5b1db8c98e0dbde32b2d0e}
+    version: 0.1.6
 
   '@antora-supplemental/link-registry@https://codeload.github.com/antora-supplemental/link-registry/tar.gz/456896669725772ef9e3018f66fbbf83c8928f2f':
     resolution: {tarball: https://codeload.github.com/antora-supplemental/link-registry/tar.gz/456896669725772ef9e3018f66fbbf83c8928f2f}
@@ -1010,7 +1010,7 @@ snapshots:
     optionalDependencies:
       '@antora/site-generator': 3.2.3
 
-  '@antora-supplemental/facto-stack@https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/8bba269ca93c3d980819070a5fdc16786a14bfe4(@antora/site-generator@3.2.3)(@asciidoctor/core@2.2.9)':
+  '@antora-supplemental/facto-stack@https://codeload.github.com/antora-supplemental/facto-stack/tar.gz/15c65e0f117759abe2d0bd6824e76e28f0107410(@antora/site-generator@3.2.3)(@asciidoctor/core@2.2.9)':
     dependencies:
       '@antora-supplemental/antora-local-content-sources': https://codeload.github.com/antora-supplemental/antora-local-content-sources/tar.gz/66a29aa524961b4038f31d37e1a37e8eb0970770
       '@antora-supplemental/antora-search-chat': https://codeload.github.com/antora-supplemental/antora-search-chat/tar.gz/5069da34230c8ab80aaee7d808842fcc2a032197(@antora/lunr-extension@1.0.0-alpha.13)
@@ -1026,7 +1026,7 @@ snapshots:
       '@antora-supplemental/facto-stack': 'link:'
       '@antora-supplemental/glossary': https://codeload.github.com/antora-supplemental/antora-glossary/tar.gz/f3e82be486994eeb3e732b8bbc73baab37713b5b
       '@antora-supplemental/incremental': https://codeload.github.com/antora-supplemental/antora-incremental/tar.gz/09255e09c430d31cad5bbdce8e79cb23ee22d4b3(@antora/site-generator@3.2.3)
-      '@antora-supplemental/light-dark-mode': https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/57cf0475f11cfcf474756086846110a18002fe02#path:packages/light-dark-mode
+      '@antora-supplemental/light-dark-mode': https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/c41766494243e2322e5b1db8c98e0dbde32b2d0e#path:packages/light-dark-mode
       '@antora-supplemental/link-registry': https://codeload.github.com/antora-supplemental/link-registry/tar.gz/456896669725772ef9e3018f66fbbf83c8928f2f(@antora/site-generator@3.2.3)
       '@antora-supplemental/link-validator': https://codeload.github.com/antora-supplemental/link-validator/tar.gz/1447da339198c2c74dc4456ab7aa3fd567c63304(@antora/site-generator@3.2.3)
       '@antora-supplemental/linkinator': https://codeload.github.com/antora-supplemental/linkinator/tar.gz/38d169f37935bbabb3a1b6965a611ddb2bb48c18(@antora/site-generator@3.2.3)
@@ -1067,7 +1067,7 @@ snapshots:
     dependencies:
       json5: 2.2.3
 
-  '@antora-supplemental/light-dark-mode@https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/57cf0475f11cfcf474756086846110a18002fe02#path:packages/light-dark-mode':
+  '@antora-supplemental/light-dark-mode@https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/c41766494243e2322e5b1db8c98e0dbde32b2d0e#path:packages/light-dark-mode':
     dependencies:
       '@antora-supplemental/color-scheme': https://codeload.github.com/antora-supplemental/antora-ui-chassis/tar.gz/ecf83e69ec7bfac298bc01f8c388ac7acc1c9481#path:packages/color-scheme
 
